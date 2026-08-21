@@ -1,38 +1,56 @@
-# Simple Portfolio
+# Halimede Web
 
-Static portfolio site for Nathaniel Orange, positioned as an **AI Integration Developer building voice agents, operational tools, and vertical business systems**.
+The `halimede.tech` site. One Next.js project, one Vercel deployment, two routes:
 
-The page is written for two readers at once: hiring managers assessing fit for an AI integration role, and small-business owners looking for a system they could commission. It is deliberately restrained - no animated background, no gradients, no glow. Credibility comes from evidence and hierarchy.
+| Route | Purpose | Audience |
+|-------|---------|----------|
+| `/` | **Halimede AI** company home - services, proof, process, contact | Small-business buyers |
+| `/orange` | **Nathaniel Orange** developer portfolio - case studies, capabilities, experience | Hiring managers |
 
-## Page Structure
+Both routes share one layout, one design-token system, and one component library. The three featured systems are read from `app/portfolio-data.json` by **both** pages, so the company site and the portfolio can never disagree about the work.
 
-1. **Hero** - positioning, value proposition, primary actions
-2. **Selected Work** - three featured case studies (Leisure Life Interactive, USA Pawn, LINDA)
-3. **Capabilities** - four service groups with supporting technologies
-4. **Experience** - career history
-5. **Earlier Work** - experiments and prototypes, visually secondary
-6. **About + Education**
-7. **Contact**
+The visual direction is deliberately restrained - no animated backgrounds, gradients, or glow. Credibility comes from evidence and hierarchy. See `PDR.md`.
+
+## Structure
+
+```
+app/
+  layout.tsx            # Shared layout, Inter, default metadata
+  globals.css           # Design tokens, focus, reduced-motion, print
+  page.tsx              # Halimede AI home
+  halimede-data.json    # Company content
+  halimede-types.ts     # Company types
+  orange/
+    page.tsx            # Developer portfolio
+  portfolio-data.json   # Portfolio content (also feeds the home page work list)
+  types.ts              # Portfolio types (@portfolio/types)
+
+src/components/
+  site/                 # Shared across routes (SiteNav)
+  portfolio/            # Section, cards, lists
+  ui/                   # button
+```
 
 ## Architecture
 
-- **Framework**: Next.js 15 (App Router). `app/page.tsx` is a Server Component.
-- **Language**: TypeScript, strict mode, no `any`
-- **Styling**: Tailwind CSS with CSS-variable design tokens in `app/globals.css`
-- **Content**: all copy lives in `app/portfolio-data.json`
-- **Types**: `app/types.ts`, imported via the `@portfolio/types` alias
-- **Components**: `src/components/portfolio/`
-- **Output**: fully static - no database, no API routes, no AI SDKs
+- **Framework**: Next.js 15 (App Router). Both pages are Server Components.
+- **Language**: TypeScript, strict, no `any`
+- **Styling**: Tailwind CSS over CSS-variable tokens in `app/globals.css`
+- **Output**: fully static - no database, no API routes, no AI SDKs, no client JavaScript for content
 
 ## Editing Content
 
-Change `app/portfolio-data.json`. Do not hardcode copy into components. If you add a field, update `app/types.ts` in the same change.
+Company copy lives in `app/halimede-data.json`; portfolio copy in `app/portfolio-data.json`. Do not hardcode copy into components. If you add a field, update the matching types file in the same change.
 
 Project claims must be traceable to the source repository being described. `status` accepts only `Production`, `Active development`, `Proof of concept`, or `Prototype` - do not present a proof of concept as a shipped client system.
 
 ## Project Images
 
-Featured projects support an optional `image` (with `imageAlt`). When the field is empty the card renders as a typographic case study with no placeholder. Add real screenshots to `public/portfolio_img/` and reference them as `/portfolio_img/Name.png` - use a consistent landscape crop, and remove API keys, customer data, and private phone numbers before committing.
+Featured projects support an optional `image` (with `imageAlt`); an empty value renders a clean typographic card. Screenshots display at `max-w-md` (448px) as supporting thumbnails, so save sources at ~900px wide and keep them under ~100KB. Real screenshots only - remove API keys, customer data, and private phone numbers before committing.
+
+## Deployment
+
+Single Vercel project with `halimede.tech` as the production domain. `/orange` is a route, not a separate deployment, so both ship together on every push.
 
 ## Getting Started
 

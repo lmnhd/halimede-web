@@ -1,15 +1,15 @@
 ---
 name: brand-identity
-description: Provides the single source of truth for Nathaniel Orange's portfolio brand guidelines, design tokens, technology choices, and voice/tone. Use this skill whenever generating UI components, styling applications, writing copy, or creating user-facing assets to ensure brand consistency.
+description: Single source of truth for the halimede.tech site (Halimede AI company home and Nathaniel Orange's developer portfolio) - brand guidelines, design tokens, technology choices, and voice/tone. Use whenever generating UI components, styling, writing copy, or creating user-facing assets.
 ---
 
-# Brand Identity & Guidelines - Nathaniel Orange Portfolio
+# Brand Identity & Guidelines - Halimede Web
 
-**Brand:** Nathaniel Orange Portfolio
-**Positioning:** AI Integration Developer building voice agents, operational tools, and vertical business systems.
-**Company:** Halimede AI
+**Site:** `halimede.tech` - one project, two routes
+**Company:** Halimede AI (`/`) - voice agents and operational systems for small business
+**Portfolio:** Nathaniel Orange (`/orange`) - AI Integration Developer building voice agents, operational tools, and vertical business systems
 
-The portfolio is a **restrained editorial/product-studio** site. It must read as credible to a hiring manager and to a small-business owner at the same time. Authority comes from hierarchy, typography, and verifiable evidence.
+Both routes share one **restrained editorial/product-studio** design. `/` must read as credible to a small-business buyer; `/orange` to a hiring manager. Authority comes from hierarchy, typography, and verifiable evidence - never from ornament.
 
 ---
 
@@ -22,9 +22,9 @@ The portfolio is a **restrained editorial/product-studio** site. It must read as
 | **Text** | `#14161a` primary, `#5f6570` secondary |
 | **Radius** | `0.25rem` (`rounded-sm`) - no pills, no large radii |
 | **Heaviest weight** | `600` semibold |
-| **Framework** | Next.js 15 App Router, Server Component page |
-| **Data Source** | `app/portfolio-data.json` |
-| **Types** | `app/types.ts` via `@portfolio/types` |
+| **Framework** | Next.js 15 App Router, both routes Server Components |
+| **Data Source** | `app/halimede-data.json` (`/`), `app/portfolio-data.json` (`/orange`) |
+| **Types** | `app/types.ts` via `@portfolio/types`, `app/halimede-types.ts` |
 
 ---
 
@@ -58,13 +58,13 @@ Read the specific resource for the task. Do not guess brand elements.
 
 ## Page Section Order (Implemented)
 
-1. **Hero** (`#top`) - positioning, value proposition, two actions
-2. **Selected Work** (`#work`) - three featured case studies
-3. **Capabilities** (`#capabilities`) - four service groups
-4. **Experience** (`#experience`)
-5. **Earlier Work** (`#earlier-work`) - secondary experiments
-6. **About + Education** (`#about`)
-7. **Contact** (`#contact`)
+**`/` - Halimede AI home**
+1. Hero (`#top`) · 2. Services (`#services`) · 3. Selected work (`#work`) · 4. How it works (`#process`) · 5. Contact (`#contact`)
+
+**`/orange` - developer portfolio**
+1. Hero (`#top`) · 2. Selected Work (`#work`) · 3. Capabilities (`#capabilities`) · 4. Experience (`#experience`) · 5. Earlier Work (`#earlier-work`) · 6. About + Education (`#about`) · 7. Contact (`#contact`)
+
+Both pages read the three featured systems from `app/portfolio-data.json` so they can never disagree.
 
 Featured order is **Leisure Life Interactive → USA Pawn → LINDA**: lead with the only verified production system, then the two labeled proofs of concept. See `PDR.md` for the rationale.
 
@@ -72,10 +72,11 @@ Featured order is **Leisure Life Interactive → USA Pawn → LINDA**: lead with
 
 ## Component Inventory
 
-`src/components/portfolio/` - `Hero`, `Section`, `FeaturedProjectCard`, `CapabilitiesGrid`, `ExperienceList`, `EarlierProjectList`, `AboutSection`, `StatusBadge`, `NavbarManager`
+`src/components/site/` - `SiteNav` (shared by both routes)
+`src/components/portfolio/` - `Hero`, `Section`, `FeaturedProjectCard`, `CapabilitiesGrid`, `ExperienceList`, `EarlierProjectList`, `AboutSection`, `StatusBadge`
 `src/components/ui/` - `button`
 
-All are typed presentation components with no client-side state. Keep `app/page.tsx` a Server Component and keep every file well under 500 lines.
+All are typed presentation components with no client-side state. Keep both `page.tsx` files Server Components and keep every file well under 500 lines.
 
 ---
 

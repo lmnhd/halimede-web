@@ -1,4 +1,4 @@
-# GitHub Copilot Instructions - Simple Portfolio
+# GitHub Copilot Instructions - Halimede Web
 
 ## Inherited Workspace Standards
 
@@ -45,15 +45,16 @@ The following rules are inherited from the Master Workspace and MUST be followed
 ## Project-Specific Rules
 
 **Framework**: Next.js 15 (App Router)
-**Purpose**: Portfolio website for Nathaniel Orange (extracted from Lyrical project)
+**Purpose**: The `halimede.tech` site - Halimede AI company home at `/`, Nathaniel Orange's developer portfolio at `/orange`
 
 ### Project Context
-This is a standalone portfolio website for Nathaniel Orange, extracted from the Lyrical project.
-It is a **static** or **client-side** Next.js application.
+One static Next.js project, one Vercel deployment, two routes. Both are Server Components and share
+one layout, one token system, and the components in `src/components/`. The featured projects are read
+from `app/portfolio-data.json` by **both** routes so they can never disagree.
 
 ### 🚫 Constraints
 - **NO AI/LLM Libraries**: Do not import OpenAI, Anthropic, or LangChain.
-- **NO Database**: Do not use Prisma, PostgreSQL, or Mongo. Use `portfolio-data.json`.
+- **NO Database**: Do not use Prisma, PostgreSQL, or Mongo. Content lives in the JSON files under `app/`.
 - **NO Backend Logic**: Keep API routes minimal or non-existent.
 
 ### 🛠 Tech Stack
@@ -64,42 +65,42 @@ It is a **static** or **client-side** Next.js application.
 - **UI Components**: Custom components in `src/components/`
 
 ### 📂 File Structure
-- `app/`: Main application pages
-  - `page.tsx` - Portfolio homepage
-  - `portfolio-data.json` - All portfolio content (contact, experience, projects)
-  - `types.ts` - TypeScript interfaces for portfolio data
+- `app/`: Routes and content
+  - `page.tsx` - Halimede AI home; `halimede-data.json` + `halimede-types.ts`
+  - `orange/page.tsx` - Developer portfolio; `portfolio-data.json` + `types.ts`
 - `src/components/`: Reusable UI components
-  - `portfolio/` - Portfolio-specific components
+  - `site/` - Shared across routes (SiteNav)
+  - `portfolio/` - Section, Hero, cards, lists (reused by both routes)
   - `ui/` - Generic UI components (shadcn-style)
 - `public/portfolio_img/`: Static portfolio images
 
 ### Key Patterns
-- **Data-driven**: All content sourced from `portfolio-data.json`
-- **Type-safe**: Use `PortfolioData` interface for all data access
+- **Data-driven**: All content sourced from `app/*-data.json` - never hardcoded in components
+- **Type-safe**: `PortfolioData` and `HalimedeData` interfaces for all data access
+- **Single source for projects**: both routes read `portfolio-data.json`; never duplicate project copy
 - **Static images**: Store in `/public/portfolio_img/` and reference with `/portfolio_img/filename.png`
 
 ### Interview Context
 This project demonstrates:
-- Clean Next.js 15 App Router architecture
+- Clean Next.js 15 App Router architecture with multiple static routes
 - Type-safe data-driven UI
 - Modern React patterns with server components
-- Responsive design with Tailwind CSS 4
-- Professional portfolio presentation
+- Responsive, accessible design with Tailwind CSS
 
 ---
 
-## 🤖 Portfolio Agent Guidelines
+## 🤖 Site Agent Guidelines
 
 ### CRITICAL: Read Before Making Changes
 1. **ALWAYS read** `.github/AGENT_README.md` for comprehensive maintenance guide
 2. **ALWAYS read** `.github/skills/brand-identity/SKILL.md` for design system
 3. **Create checkpoint** before edits: `git add . ; git commit -m "checkpoint: before [change]"`
 
-### Portfolio Maintenance Tasks
+### Maintenance Tasks
 
 #### Adding/Updating Content
-- **ALL content** lives in `portfolio-data.json` - never hardcode text in components
-- Update `types.ts` if adding new data fields
+- **ALL content** lives in `app/portfolio-data.json` or `app/halimede-data.json` - never hardcode text in components
+- Update the matching types file if adding new data fields
 - Follow voice/tone guidelines in `brand-identity/resources/voice-tone.md`
 
 #### Adding New Projects
@@ -113,16 +114,10 @@ This project demonstrates:
 - Follow component patterns in `brand-identity/resources/tech-stack.md`
 - **No animated backgrounds, glow, pulsing, glassmorphism, shadows, or gradient treatments.** See `PDR.md` §4.
 
-### Section Order (app/page.tsx - implemented)
-| Position | Section | ID |
-|----------|---------|-----|
-| 1 | Hero | `#top` |
-| 2 | Selected Work | `#work` |
-| 3 | Capabilities | `#capabilities` |
-| 4 | Experience | `#experience` |
-| 5 | Earlier Work | `#earlier-work` |
-| 6 | About + Education | `#about` |
-| 7 | Contact | `#contact` |
+### Section Order (implemented)
+
+`/` (app/page.tsx): Hero → Services → Selected work → How it works → Contact
+`/orange` (app/orange/page.tsx): Hero → Selected Work → Capabilities → Experience → Earlier Work → About+Education → Contact
 
 Projects already sit directly below the hero. Do not add gradient backgrounds or badges to "increase prominence" - position and depth already provide it.
 

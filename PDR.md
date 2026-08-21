@@ -1,16 +1,26 @@
-# Project Design Record (PDR) - Simple Portfolio
+# Project Design Record (PDR) - Halimede Web
 
-**Updated**: 2026-08-10
-**Status**: Restrained business-focused redesign implemented
+**Updated**: 2026-08-21
+**Status**: Two-route site implemented (Halimede home + developer portfolio)
 
 ## 1. Goal
 
-A static portfolio that serves two audiences at once:
+One deployment serving two audiences on separate routes, because they need different arguments:
 
-1. Hiring managers evaluating Nathaniel for AI integration / product engineering roles.
-2. Small-business owners looking for someone to build a concrete system.
+| Route | Purpose | Audience |
+|-------|---------|----------|
+| `/` | Halimede AI company home | Small-business buyers |
+| `/orange` | Nathaniel Orange developer portfolio | Hiring managers |
 
-It earns attention through hierarchy, typography, and evidence - not motion or ornament.
+Both earn attention through hierarchy, typography, and evidence - not motion or ornament.
+
+### Why one project, not two
+
+- One deployment, one dependency surface to patch, one design-token system that cannot drift.
+- The three featured systems are read from `app/portfolio-data.json` by **both** pages, so the company site and the portfolio can never contradict each other about the work.
+- A cross-domain hop from the company site to a portfolio on a different host would undercut the credibility the design is built for.
+
+Shared components live in `src/components/site/`; the company page has its own content model rather than inheriting the resume structure, because selling a service and presenting a career are different jobs.
 
 ## 2. Positioning
 
@@ -19,6 +29,18 @@ It earns attention through hierarchy, typography, and evidence - not motion or o
 The first screen answers: what he builds, what problems it solves, what recent work proves it, and how to make contact.
 
 ## 3. Page Structure
+
+### `/` - Halimede AI home
+
+| # | Section | ID | Purpose |
+|---|---------|-----|---------|
+| 1 | Hero | `#top` | Positioning, value proposition, two actions |
+| 2 | Services | `#services` | Four offerings, buyer-facing promise plus technical detail |
+| 3 | Selected work | `#work` | The three systems, summarised; links to `/orange` for depth |
+| 4 | How it works | `#process` | Three-step engagement model |
+| 5 | Contact | `#contact` | Email and phone |
+
+### `/orange` - developer portfolio
 
 | # | Section | ID | Purpose |
 |---|---------|-----|---------|
@@ -67,11 +89,21 @@ Leisure Life Interactive leads because it is the only verified **production** sy
 
 ## 7. Architecture
 
-- `app/page.tsx` - composition only; sections delegated to components
-- `app/portfolio-data.json` - single content source
-- `app/types.ts` - single type definition site, aliased as `@portfolio/types`
-- `src/components/portfolio/*` - typed presentation components, all well under the 500-line limit
+- `app/page.tsx` - Halimede home; `app/orange/page.tsx` - portfolio. Both composition only.
+- `app/halimede-data.json` + `app/halimede-types.ts` - company content model
+- `app/portfolio-data.json` + `app/types.ts` (aliased `@portfolio/types`) - portfolio content model, **also** the source of the home page work list
+- `src/components/site/*` - shared across routes (SiteNav)
+- `src/components/portfolio/*` - Section, cards, lists; reused by both routes
+- All files well under the 500-line limit
+
+### Metadata
+
+`app/layout.tsx` holds the Halimede default title and a `%s | Halimede AI` template. `/orange` overrides with `title.absolute` so the portfolio stands on its own name.
 
 ## 8. Resume Download
 
 Removed. The former `DownloadButton` pointed at `/Resume_Nathaniel_Orange.pdf`, which **did not exist** in `public/` - every click 404'd. It is replaced by a LinkedIn link in the hero and footer. If a PDF resume is reintroduced, add the file to `public/` first and verify it resolves before linking it.
+
+## 9. Deployment
+
+Single Vercel project, `halimede.tech` as the production domain. `/orange` is a route, not a separate deployment. If a subdomain is ever wanted instead, assign it to the same project with a rewrite - still one build.

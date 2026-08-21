@@ -1,0 +1,51 @@
+{
+  "company": {
+    "name": "Halimede AI",
+    "tagline": "Voice agents and operational systems for small business",
+    "positioning": "We build AI systems that answer the phone, capture the lead, and give you somewhere to manage what happens next.",
+    "valueProposition": "Most small businesses lose work to calls nobody picked up. We build realtime voice agents that hold a real conversation, book the appointment, and write it to a system your staff can actually use - then we build that system too.",
+    "email": "nathaniel@leisurelifeinteractive.net",
+    "phone": "+1 (904) 252-0927",
+    "location": "Jacksonville, FL"
+  },
+  "services": [
+    {
+      "name": "AI phone agents",
+      "description": "A voice agent on your business line that answers every call, holds a natural back-and-forth, handles interruptions, and books the visit while the customer is still on the phone.",
+      "detail": "Built on the OpenAI Realtime API bridged to Twilio, with tools the agent calls mid-conversation to check real availability or store hours rather than guessing."
+    },
+    {
+      "name": "Lead capture and follow-up",
+      "description": "Every call, text, and web chat becomes a record with a name, a number, and what the customer wanted - so nothing depends on someone remembering to write it down.",
+      "detail": "Conversations are transcribed and stored, leads are created automatically, and your team reviews them from one place."
+    },
+    {
+      "name": "Operator dashboards",
+      "description": "The part most AI projects skip: somewhere for you to see leads, review what the agent said, adjust how it behaves, and run the day-to-day without calling a developer.",
+      "detail": "Inventory, scheduling, staff accountability, and agent configuration - built to fit how the business already works."
+    },
+    {
+      "name": "Full system build",
+      "description": "Website, data layer, integrations, and cloud infrastructure. One person accountable for the whole thing working, not a stack of disconnected tools.",
+      "detail": "Next.js and TypeScript on Vercel or AWS, with DynamoDB or SQL behind it."
+    }
+  ],
+  "process": [
+    {
+      "step": "Find where the work leaks",
+      "description": "Usually missed calls, after-hours enquiries, or something tracked on paper. We start by naming the specific loss, not by picking a technology."
+    },
+    {
+      "step": "Build a working demonstration",
+      "description": "You get a real system you can call and use - not slides. If it does not convince you, there is nothing to buy."
+    },
+    {
+      "step": "Deploy and hand over the controls",
+      "description": "The system ships with an operator interface so you can change how it behaves without a support ticket."
+    }
+  ],
+  "proof": {
+    "intro": "Three systems built end to end. Each is documented in detail, with what is deployed and what is a demonstration stated plainly.",
+    "note": "Full technical case studies, including verified implementation details for each system, are on the developer portfolio."
+  }
+}

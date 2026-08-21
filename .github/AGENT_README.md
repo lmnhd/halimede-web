@@ -1,17 +1,17 @@
-# Agent README - Nathaniel Orange Portfolio
+# Agent README - Halimede Web
 
-> **For AI Agents**: Guidance for maintaining Nathaniel Orange's professional portfolio.
+> **For AI Agents**: Guidance for maintaining the `halimede.tech` site.
 
-**Updated**: 2026-08-10 for the restrained business-focused redesign. Guidance in this file supersedes any older instructions about moving the Projects section, adding gradient prominence, or hero animation.
+**Updated**: 2026-08-21. One Next.js project, two routes: `/` is the Halimede AI company home, `/orange` is Nathaniel's developer portfolio. Guidance in this file supersedes any older instructions about a single-page portfolio, moving the Projects section, gradient prominence, or hero animation.
 
 ---
 
 ## 🎯 Purpose
 
-Nathaniel's primary professional portfolio, serving two audiences simultaneously:
+The `halimede.tech` site, serving two audiences on two routes:
 
-1. **Hiring managers** evaluating him for AI integration / product engineering roles
-2. **Small-business owners** looking for a concrete system to commission
+1. `/` - **Small-business owners** looking for a concrete system to commission
+2. `/orange` - **Hiring managers** evaluating Nathaniel for AI integration / product engineering roles
 
 **CRITICAL**: Changes here affect real job and client prospects. Accuracy matters more than polish.
 
@@ -30,20 +30,37 @@ Nathaniel's primary professional portfolio, serving two audiences simultaneously
 ## 🏗️ Architecture
 
 ```
-app/page.tsx (Server Component - composition only)
-├── portfolio-data.json  ── all content
-├── types.ts             ── all types (@portfolio/types)
-└── src/components/portfolio/
-    ├── NavbarManager      Hero              Section
-    ├── FeaturedProjectCard  CapabilitiesGrid  ExperienceList
-    └── EarlierProjectList   AboutSection      StatusBadge
+app/
+  layout.tsx              shared; Halimede default metadata + title template
+  page.tsx                Halimede home  ← halimede-data.json + halimede-types.ts
+  orange/page.tsx         portfolio      ← portfolio-data.json + types.ts
+src/components/
+  site/SiteNav            shared nav, used by BOTH routes
+  portfolio/              Section, Hero, cards, lists — reused by both routes
+  ui/button
 ```
 
-Data flows one way: `portfolio-data.json` → typed as `PortfolioData` → `page.tsx` → presentation components. No component holds content of its own.
+Data flows one way: JSON → typed interface → page → presentation components. No component holds content of its own.
+
+**Important:** `app/page.tsx` also imports `portfolio-data.json` for its Selected Work list. That is deliberate - the two pages must never disagree about the projects. Edit the project once, both routes update.
+
+**Metadata:** `layout.tsx` sets the Halimede default and a `%s | Halimede AI` template. `/orange` overrides with `title.absolute`. If you add a route, decide which it needs.
 
 ---
 
 ## 📄 Page Layout
+
+### `/` - Halimede AI home
+
+| # | Section | ID |
+|---|---------|-----|
+| 1 | Hero | `#top` |
+| 2 | Services | `#services` |
+| 3 | Selected work | `#work` |
+| 4 | How it works | `#process` |
+| 5 | Contact | `#contact` |
+
+### `/orange` - developer portfolio
 
 | # | Section | ID | Notes |
 |---|---------|-----|-------|
@@ -57,7 +74,7 @@ Data flows one way: `portfolio-data.json` → typed as `PortfolioData` → `page
 
 Projects already sit directly below the hero. **Do not** "add prominence" with gradient backgrounds or badges - the layout gives them prominence through position and depth.
 
-Nav links live in `NAV_LINKS` in `NavbarManager.tsx`. If you add a section with an `id`, add it there too, and confirm the anchor resolves.
+Each route defines its own `NAV_LINKS` array at the top of its `page.tsx` and passes it to the shared `SiteNav`. If you add a section with an `id`, add it to that route's array and confirm the anchor resolves.
 
 ---
 
@@ -115,14 +132,15 @@ Append to the matching array. Education lists **completed credentials only** - d
 - ❌ Present a proof of concept as a production or paid client system
 - ❌ Invent metrics, customer counts, revenue, or testimonials
 - ❌ Claim Vapi, Retell, or live call transfer - no evidence exists
-- ❌ Add `'use client'` to `page.tsx`
+- ❌ Add `'use client'` to either `page.tsx` - both routes are Server Components
+- ❌ Duplicate project content into `halimede-data.json` - the home page reads it from `portfolio-data.json`
 - ❌ Use `any`, or hardcode content in components
 - ❌ Add a link without verifying it returns 200
 
 ### DO
 - ✅ Verify claims against source repositories
-- ✅ Keep all copy in `portfolio-data.json`
-- ✅ Update `types.ts` when the data shape changes
+- ✅ Keep all copy in `portfolio-data.json` or `halimede-data.json`
+- ✅ Update the matching types file when a data shape changes
 - ✅ Maintain heading order and meaningful alt text
 - ✅ Check mobile widths for long technical labels
 - ✅ Use encoding-safe punctuation (see `voice-tone.md`)
@@ -138,7 +156,7 @@ npx tsc --noEmit
 npx next build
 ```
 
-Then confirm against the prerendered output in `.next/server/app/index.html`:
+Then confirm against the prerendered output for **both** routes - `.next/server/app/index.html` and `.next/server/app/orange.html`:
 - heading order has one `h1` and no skipped levels
 - every `href="#..."` matches an existing `id`
 - all images carry meaningful `alt` text

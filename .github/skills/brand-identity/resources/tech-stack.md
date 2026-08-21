@@ -1,10 +1,13 @@
-# Tech Stack & Implementation Rules - Nathaniel Orange Portfolio
+# Tech Stack & Implementation Rules - Halimede Web
 
-**Updated**: 2026-08-10. Defines the **mandatory** technology choices and implementation patterns for Simple-Portfolio.
+**Updated**: 2026-08-21. Defines the **mandatory** technology choices and implementation patterns for the `halimede.tech` site.
 
 ## 🎯 Project Purpose
 
-A static portfolio presenting Nathaniel Orange as an **AI Integration Developer building voice agents, operational tools, and vertical business systems** - written for hiring managers and small-business buyers at the same time.
+One static Next.js project, one Vercel deployment, two routes:
+
+- **`/`** - Halimede AI company home, written for small-business buyers
+- **`/orange`** - Nathaniel Orange's developer portfolio, written for hiring managers
 
 ---
 
@@ -18,7 +21,7 @@ A static portfolio presenting Nathaniel Orange as an **AI Integration Developer 
 | **UI Components** | Custom + shadcn/ui patterns | Radix `Slot` for the button |
 | **Icons** | React Icons (`react-icons`) | `FaXxx` (Font Awesome) |
 | **Fonts** | `next/font` (Inter) | Self-hosted, no network request |
-| **Data** | `app/portfolio-data.json` | All content is data-driven |
+| **Data** | `app/*-data.json` | All content is data-driven |
 
 **Animation: none.** `framer-motion` and `simplex-noise` were removed with the animated hero. Do not reinstall them.
 
@@ -71,7 +74,7 @@ A static portfolio presenting Nathaniel Orange as an **AI Integration Developer 
 
 ### 2. Component patterns
 
-**Server Components by default.** `app/page.tsx` is a Server Component and must stay one. Content is read from JSON at build time.
+**Server Components by default.** Both `app/page.tsx` and `app/orange/page.tsx` are Server Components and must stay that way. Content is read from JSON at build time.
 
 **There are currently zero client components.** The nav uses native anchors, so no `'use client'` is needed anywhere. Add the directive only if genuine interactivity is introduced - and prefer a CSS or native-HTML solution first.
 
@@ -85,7 +88,9 @@ const data: PortfolioData = portfolioData as PortfolioData;
 const { personalInfo, featuredProjects, capabilities } = data;
 ```
 
-Components import types via the `@portfolio/types` alias (mapped in `tsconfig.json`):
+Each route imports its own content model; the home page additionally reads `portfolio-data.json` for its work list so the two pages cannot disagree.
+
+Components import portfolio types via the `@portfolio/types` alias (mapped in `tsconfig.json`):
 
 ```tsx
 import type { FeaturedProject } from "@portfolio/types";
@@ -141,16 +146,21 @@ No glassmorphism, no `rounded-full` on buttons, no translate/scale hovers.
 
 ```
 app/
-  page.tsx              # Composition only (Server Component)
-  layout.tsx            # Root layout, Inter via next/font, metadata
+  layout.tsx            # Root layout, Inter via next/font, Halimede metadata
   globals.css           # Tokens, focus, reduced-motion, print
-  portfolio-data.json   # ALL content
-  types.ts              # All interfaces (@portfolio/types)
+  page.tsx              # Halimede home (Server Component)
+  halimede-data.json    # Company content
+  halimede-types.ts     # Company interfaces
+  orange/
+    page.tsx            # Portfolio (Server Component)
+  portfolio-data.json   # Portfolio content (also feeds the home work list)
+  types.ts              # Portfolio interfaces (@portfolio/types)
 
 src/
   components/
+    site/
+      SiteNav.tsx            # Shared fixed nav, used by BOTH routes
     portfolio/
-      NavbarManager.tsx      # Fixed nav (server-rendered)
       Hero.tsx               # Compact hero
       Section.tsx            # Section shell (eyebrow/title/intro)
       FeaturedProjectCard.tsx# Case-study card

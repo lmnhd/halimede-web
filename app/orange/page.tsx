@@ -1,6 +1,7 @@
 import React from "react";
+import type { Metadata } from "next";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import NavbarManager from "@/components/portfolio/NavbarManager";
+import SiteNav from "@/components/site/SiteNav";
 import Hero from "@/components/portfolio/Hero";
 import Section from "@/components/portfolio/Section";
 import FeaturedProjectCard from "@/components/portfolio/FeaturedProjectCard";
@@ -8,8 +9,25 @@ import CapabilitiesGrid from "@/components/portfolio/CapabilitiesGrid";
 import ExperienceList from "@/components/portfolio/ExperienceList";
 import EarlierProjectList from "@/components/portfolio/EarlierProjectList";
 import AboutSection from "@/components/portfolio/AboutSection";
-import portfolioData from "./portfolio-data.json";
-import type { PortfolioData } from "./types";
+import portfolioData from "../portfolio-data.json";
+import type { PortfolioData } from "../types";
+
+export const metadata: Metadata = {
+  // absolute: this page stands on its own name, not "... | Halimede AI"
+  title: {
+    absolute: "Nathaniel Orange - AI Integration Developer",
+  },
+  description:
+    "AI Integration Developer building voice agents, operational tools, and vertical business systems with OpenAI Realtime, Twilio, and Next.js.",
+};
+
+const NAV_LINKS = [
+  { href: "#work", label: "Work" },
+  { href: "#capabilities", label: "Capabilities" },
+  { href: "#experience", label: "Experience" },
+  { href: "#about", label: "About" },
+  { href: "/", label: "Halimede AI" },
+] as const;
 
 export default function PortfolioPage() {
   const data: PortfolioData = portfolioData as PortfolioData;
@@ -25,7 +43,12 @@ export default function PortfolioPage() {
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
-      <NavbarManager name={personalInfo.name} email={personalInfo.email} />
+      <SiteNav
+        brand={personalInfo.name}
+        brandHref="#top"
+        links={NAV_LINKS}
+        action={{ href: `mailto:${personalInfo.email}`, label: "Contact" }}
+      />
 
       <main>
         <Hero personalInfo={personalInfo} />

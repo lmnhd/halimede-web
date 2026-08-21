@@ -5,9 +5,13 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Nathaniel Orange - AI Integration Developer",
+  metadataBase: new URL("https://halimede.tech"),
+  title: {
+    default: "Halimede AI - Voice agents and operational systems for small business",
+    template: "%s | Halimede AI",
+  },
   description:
-    "AI Integration Developer building voice agents, operational tools, and vertical business systems with OpenAI Realtime, Twilio, and Next.js.",
+    "Halimede AI builds realtime voice agents, AI workflow integrations, and the operational dashboards that make them useful to a working business.",
 };
 
 export default function RootLayout({

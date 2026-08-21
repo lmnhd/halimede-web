@@ -2,6 +2,8 @@
 
 This file provides guidance to Claude when working with this project.
 
+**Project**: the `halimede.tech` site. One Next.js project, two static routes - `/` is the Halimede AI company home, `/orange` is Nathaniel Orange's developer portfolio. Both share one layout, one token system, and one component library.
+
 ## Essential Files
 
 - **`.github/copilot-instructions.md`** - Complete project development rules and conventions (includes inherited workspace standards)
@@ -40,9 +42,11 @@ This file provides guidance to Claude when working with this project.
 
 ## Project Constraints
 
-- **NO AI/LLM libraries** - This is a static portfolio site
-- **NO database** - Use `portfolio-data.json` only
-- **NO backend logic** - Keep it client-side/static
+- **NO AI/LLM libraries** - This is a static marketing/portfolio site
+- **NO database** - Content lives in `app/portfolio-data.json` and `app/halimede-data.json`
+- **NO backend logic** - Keep it static
+- **NO animation** - no animated backgrounds, glow, or gradient treatments (see `PDR.md` §4)
+- **Both routes are Server Components** - do not add `'use client'` to either `page.tsx`
 
 ## For Questions
 
