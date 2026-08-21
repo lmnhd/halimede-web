@@ -24,6 +24,9 @@
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@portfolio/types": [
+        "./app/types.ts"
       ]
     },
     "target": "ES2017"

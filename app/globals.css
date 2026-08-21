@@ -3,38 +3,97 @@
 @tailwind utilities;
 
 :root {
-  /* Color Variables */
-  --background: #FFFFFF;
-  --foreground: #18181B;
-  
-  --primary: #2962FF;
-  --primary-foreground: #FFFFFF;
-  
-  --secondary: #F4F4F5;
-  --secondary-foreground: #18181B;
-  
-  --muted: #F4F4F5;
-  --muted-foreground: #71717A;
-  
-  --accent: #2962FF;
-  --accent-foreground: #FFFFFF;
-  
-  --destructive: #EF4444;
-  --destructive-foreground: #FFFFFF;
-  
-  --border: #E4E4E7;
-  --input: #E4E4E7;
-  --ring: #2962FF;
-  
-  --radius: 0.5rem;
+  /* Neutral foundation - warm-tinted grays, near-black type */
+  --background: #ffffff;
+  --foreground: #14161a;
+
+  --surface: #fafaf9;
+  --surface-strong: #f4f4f2;
+
+  /* Single controlled accent. Used sparingly: links, focus, one CTA. */
+  --primary: #1a4fd6;
+  --primary-hover: #143fae;
+  --primary-foreground: #ffffff;
+  --primary-subtle: #eef2fd;
+
+  --secondary: #f4f4f2;
+  --secondary-foreground: #14161a;
+
+  --muted: #f4f4f2;
+  --muted-foreground: #5f6570;
+
+  --accent: #1a4fd6;
+  --accent-foreground: #ffffff;
+
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+
+  --border: #e3e3e0;
+  --border-strong: #cfcfcb;
+  --input: #e3e3e0;
+  --ring: #1a4fd6;
+
+  /* Modest radii. No pill shapes on surfaces. */
+  --radius: 0.25rem;
 }
 
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible, consistent focus for keyboard users. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Anchor targets clear the fixed header when jumped to. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root {
+    --background: #ffffff;
+    --foreground: #000000;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    word-break: break-all;
+  }
+
+  section {
+    break-inside: avoid;
   }
 }

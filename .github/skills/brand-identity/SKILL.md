@@ -5,11 +5,11 @@ description: Provides the single source of truth for Nathaniel Orange's portfoli
 
 # Brand Identity & Guidelines - Nathaniel Orange Portfolio
 
-**Brand Name:** Nathaniel Orange Portfolio  
-**Tagline:** Full Stack Developer | Vertical AI Systems Designer | Automation Engineer  
+**Brand:** Nathaniel Orange Portfolio
+**Positioning:** AI Integration Developer building voice agents, operational tools, and vertical business systems.
 **Company:** Halimede AI
 
-This skill defines the core constraints for visual design, technical implementation, and content creation for Nathaniel Orange's professional portfolio. **Strictly adhere to these guidelines** to maintain consistency.
+The portfolio is a **restrained editorial/product-studio** site. It must read as credible to a hiring manager and to a small-business owner at the same time. Authority comes from hierarchy, typography, and verifiable evidence.
 
 ---
 
@@ -17,117 +17,87 @@ This skill defines the core constraints for visual design, technical implementat
 
 | Aspect | Value |
 |--------|-------|
-| **Primary Color** | `#2962FF` (Electric Blue) |
-| **Background** | `#FFFFFF` (White) |
-| **Text** | `#18181B` (Near Black) |
-| **Framework** | Next.js 15 (App Router) |
-| **Styling** | Tailwind CSS 4 with CSS Variables |
-| **Icons** | React Icons (FaXxx) |
-| **Data Source** | `portfolio-data.json` |
+| **Accent** | `#1a4fd6` - one controlled accent, used sparingly |
+| **Background** | `#ffffff`, alternating with `#fafaf9` surface |
+| **Text** | `#14161a` primary, `#5f6570` secondary |
+| **Radius** | `0.25rem` (`rounded-sm`) - no pills, no large radii |
+| **Heaviest weight** | `600` semibold |
+| **Framework** | Next.js 15 App Router, Server Component page |
+| **Data Source** | `app/portfolio-data.json` |
+| **Types** | `app/types.ts` via `@portfolio/types` |
+
+---
+
+## Hard Constraints
+
+These override any older guidance found elsewhere in the repository:
+
+- **No animated background.** `WavyBackground`, the canvas hero, `framer-motion`, and `simplex-noise` were removed. Do not reintroduce them or an equivalent.
+- **No pulsing, glowing, or decorative moving gradients.** No glass/backdrop-blur cards.
+- **One accent treatment.** No gradients on badges, buttons, borders, headings, or images.
+- **No shadows.** Separation comes from borders and surface tint.
+- **Honor `prefers-reduced-motion`** (already global in `app/globals.css`).
+- **A proof of concept is never presented as a production client system.**
 
 ---
 
 ## Reference Documentation
 
-Depending on the task you are performing, **consult the specific resource files below**. Do not guess brand elements; always read the corresponding file.
+Read the specific resource for the task. Do not guess brand elements.
 
-### For Visual Design & UI Styling
-If you need exact colors, fonts, spacing, shadows, or component patterns:
-👉 **[`resources/design-tokens.json`](resources/design-tokens.json)**
+### Visual design & UI styling
+👉 **[`resources/design-tokens.json`](resources/design-tokens.json)** - colors, typography scale, spacing, component classes, motion policy, accessibility rules, and an explicit list of removed tokens.
 
-Key tokens defined:
-- Color palette (primary, secondary, text, hero gradients)
-- Typography (font families, weights, sizes)
-- Spacing (section padding, gaps, container widths)
-- UI patterns (border radius, shadows, transitions)
-- Component classes (buttons, cards, badges, navbar)
+### Coding & component implementation
+👉 **[`resources/tech-stack.md`](resources/tech-stack.md)** - stack, forbidden technologies, server/client boundaries, data-driven architecture, file structure.
 
-### For Coding & Component Implementation
-If you are generating code, choosing libraries, or structuring components:
-👉 **[`resources/tech-stack.md`](resources/tech-stack.md)**
-
-Defines:
-- Core stack (Next.js 15, TypeScript, Tailwind CSS 4)
-- Forbidden technologies (no AI libraries, no database)
-- Component patterns (Server vs Client components)
-- Data-driven architecture (`portfolio-data.json` → types)
-- File structure and image handling
-
-### For Copywriting & Content Generation
-If you are writing descriptions, updating portfolio text, or creating CTAs:
-👉 **[`resources/voice-tone.md`](resources/voice-tone.md)**
-
-Defines:
-- Brand persona (confident, innovative, professional)
-- Writing guidelines by section (Hero, Experience, Projects)
-- Terminology guide (what to use, what to avoid)
-- Formatting conventions (dates, contact info, social links)
+### Copywriting & content
+👉 **[`resources/voice-tone.md`](resources/voice-tone.md)** - evidence-first case-study voice, status honesty rules, banned language, and claims that must never be made without evidence.
 
 ---
 
-## Page Section Order (Current vs Recommended)
+## Page Section Order (Implemented)
 
-### Current Layout (page.tsx)
-1. Hero (Wavy Background + Contact Info)
-2. Overview (Cover Letter)
-3. Experience & Education
-4. Skills
-5. Projects ← **Currently at bottom**
-6. CTA
-7. Footer
+1. **Hero** (`#top`) - positioning, value proposition, two actions
+2. **Selected Work** (`#work`) - three featured case studies
+3. **Capabilities** (`#capabilities`) - four service groups
+4. **Experience** (`#experience`)
+5. **Earlier Work** (`#earlier-work`) - secondary experiments
+6. **About + Education** (`#about`)
+7. **Contact** (`#contact`)
 
-### ⚠️ Layout Optimization Recommendation
-To make **Projects stand out more**, consider:
+Featured order is **Leisure Life Interactive → USA Pawn → LINDA**: lead with the only verified production system, then the two labeled proofs of concept. See `PDR.md` for the rationale.
 
-**Option A: Projects After Hero**
-1. Hero
-2. **Featured Projects** ← Move here for immediate visibility
-3. Overview (condensed)
-4. Skills (brief)
-5. Experience
-6. Education
-7. CTA/Footer
+---
 
-**Option B: Split Hero with Projects Showcase**
-1. Hero with embedded project carousel/highlights
-2. Full Projects Section
-3. Skills
-4. Experience/Education
-5. Footer
+## Component Inventory
 
-See `AGENT_README.md` for detailed implementation guidance.
+`src/components/portfolio/` - `Hero`, `Section`, `FeaturedProjectCard`, `CapabilitiesGrid`, `ExperienceList`, `EarlierProjectList`, `AboutSection`, `StatusBadge`, `NavbarManager`
+`src/components/ui/` - `button`
+
+All are typed presentation components with no client-side state. Keep `app/page.tsx` a Server Component and keep every file well under 500 lines.
 
 ---
 
 ## Brand Assets
 
-### Images (in `/public/portfolio_img/`)
-- `Halimede.png` - Halimede AI branding
-- `Keepit.png` - KeepIt project
-- `LeisureLife.png` - Leisure Life Vacations
-- `Lyric_Lab_1.png` - BlockarizedAILab POC
-- `Subkitz.png` - SubKitz platform
-
-### Headshot
-- Location: `/public/headshot.jpg`
-- Usage: Hero section avatar (128x128, rounded-full)
+- **Headshot**: `/headshot.jpg` - rendered 128x128, `rounded-sm` with a border. No ring, no glow.
+- **Project images**: `/public/portfolio_img/`. Optional per project; cards render cleanly without them. Real screenshots only, landscape crop, rendered at their true aspect ratio - never fabricate an interface, and remove secrets and customer data before committing.
 
 ---
 
 ## Color Usage Examples
 
 ```tsx
-// Primary actions
-className="bg-primary text-white hover:bg-blue-700"
+// Primary action
+className="bg-primary text-primary-foreground hover:bg-[var(--primary-hover)]"
 
-// Card containers
-className="bg-white border border-gray-200 rounded-lg hover:border-primary"
+// Secondary action
+className="border border-[var(--border-strong)] hover:bg-[var(--surface)]"
 
-// Muted text
-className="text-gray-700" // or "text-muted-foreground"
+// Secondary text
+className="text-[var(--muted-foreground)]"
 
-// Hero text (on dark background)
-className="text-violet-300" // title
-className="text-white/90"   // subtitle
-className="text-white/60"   // muted info
+// Section tint (alternating)
+className="bg-[var(--surface)]"
 ```

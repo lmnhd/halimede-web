@@ -1,150 +1,129 @@
 # Voice & Tone Guidelines - Nathaniel Orange Portfolio
 
-This document defines how to write content for Nathaniel's professional portfolio.
+**Updated**: 2026-08-10. Supersedes the earlier "confident technical expert" persona guidance, which encouraged promotional language this portfolio no longer uses.
+
+The portfolio speaks to two readers at once: a hiring manager assessing fit, and a small-business owner deciding whether to commission a system. Both are persuaded by the same thing - **specific, verifiable description of what was built**.
 
 ---
 
-## 🎭 Brand Persona
+## Core Rule: Evidence First
 
-**Nathaniel Orange** presents as:
-- **Confident Technical Expert** - 20+ years spanning enterprise automation to cutting-edge AI
-- **Innovative Problem Solver** - Multi-agent systems, workflow automation, creative AI tools
-- **Versatile Professional** - Music production background + Fortune 500 experience + AI systems design
-- **Continuous Learner** - Currently pursuing CS degree while building production applications
+Every material claim must be traceable to something in the source repository being described.
 
-### Personality Keywords
-| Do | Don't |
-|----|----|
-| Professional | Corporate/stuffy |
-| Innovative | Buzzword-heavy |
-| Approachable | Overly casual |
-| Direct | Vague or hedging |
-| Technical with clarity | Jargon-laden |
-| Accomplished | Boastful |
-
----
-
-## ✍️ Writing Guidelines
-
-### Headings
-- **H1, H2**: Title Case (`Featured Projects`, `Why I'm Your Next AI Innovation Lead`)
-- **H3+**: Sentence case (`Education background`, `Technical skills`)
-
-### Tone by Section
-
-| Section | Tone | Example |
-|---------|------|---------|
-| **Hero** | Bold, confident | "Full Stack Developer \| Vertical AI Systems Designer" |
-| **Cover Letter** | Professional, compelling | "What sets me apart is my diverse background..." |
-| **Experience** | Achievement-focused | "Architected and developed the Ajantic Framework..." |
-| **Projects** | Technical yet accessible | "AI-Powered Lyric Writing Studio for Music Producers" |
-| **CTA** | Warm, inviting | "Let's discuss how I can help with your next project." |
-
-### Punctuation & Grammar
-- ✅ Use periods for complete sentences
-- ✅ Use em-dashes for emphasis—like this
-- ✅ Use `|` as separator in titles (not `/`)
-- ❌ Avoid exclamation points in professional copy
-- ❌ Avoid passive voice ("solutions were developed" → "developed solutions")
-
----
-
-## 📝 Terminology Guide
-
-### Use These Terms
-| Instead of | Use |
-|------------|-----|
-| "Utilize" | "Use" |
-| "Leverage" (as verb) | "Use" or "Apply" |
-| "In order to" | "To" |
-| "At this point in time" | "Now" |
-| "Cutting-edge" (overused) | "Advanced" or "Modern" |
-| "Synergy" | (avoid entirely) |
-
-### Technical Terminology
-When describing Nathaniel's work, use accurate technical terms:
-
-| Area | Correct Terms |
-|------|---------------|
-| **AI/LLM** | Multi-agent systems, RAG pipelines, prompt optimization, LLM orchestration |
-| **Frontend** | Next.js, React, TypeScript, Tailwind CSS |
-| **Backend** | Node.js, PostgreSQL, Prisma, AWS |
-| **Automation** | Workflow automation, enterprise integration, batch processing |
-
-### Job Titles (Nathaniel's)
-- ✅ Full Stack Developer
-- ✅ Vertical AI Systems Designer
-- ✅ Automation Engineer
-- ✅ AI Framework Architect
-- ❌ "Guru", "Ninja", "Rockstar"
-
----
-
-## 📋 Content Sections
-
-### Project Descriptions
-Structure: **What + How + Impact**
+Before writing any project sentence, confirm it in the source. If you cannot verify it, omit it. Do not fill gaps with plausible-sounding detail.
 
 ```markdown
-✅ GOOD:
-"AI-Powered Lyric Writing Studio for Music Producers. A visual workflow 
-builder that revolutionizes the creative process by enabling custom lyric 
-generation pipelines with RAG-powered databases and multi-provider LLM integration."
+✅ "Fastify voice relay bridging Twilio Media Streams to the OpenAI Realtime API
+   over WebSocket, with interruption handling and a mark queue to keep playback in sync."
+   -> every element present in backend/realtime_voice/server.js
 
-❌ BAD:
-"A really cool app that uses AI to write lyrics. It's basically like having 
-a robot songwriter!"
+❌ "Enterprise-grade voice infrastructure that revolutionizes customer engagement."
+   -> unverifiable, and says nothing about what exists
 ```
 
-### Experience Bullets
-Structure: **Action Verb + What + Result**
+---
+
+## Status Honesty (Non-Negotiable)
+
+`status` is a closed union: `Production`, `Active development`, `Proof of concept`, `Prototype`.
+
+- A demo built to pitch a business is a **proof of concept**, even if it is deployed and fully functional.
+- A POC is never described as a paid client system or a production deployment.
+- Use `statusNote` to say plainly what the thing is - e.g. "Built as a working demonstration to pitch the business. Runs on scraped and mock inventory data."
+- Never claim a project is "used by" or "serving" a client without direct evidence.
+
+### Never claim without evidence
+
+Vapi · Retell · live call transfer · production deployment · paid client results · customer counts · revenue · conversion lift · time saved · testimonials.
+
+None of these are currently supported by the source repositories. Do not add them.
+
+---
+
+## Separate Built From Hoped-For
+
+Describe **demonstrated functionality**. Do not restate intended benefits as achieved results.
 
 ```markdown
-✅ GOOD:
-"Architected and developed the Ajantic Framework, enabling dynamic agent 
-creation and team orchestration across multiple AI providers."
+✅ "Appointment booking into DynamoDB with collision checks against existing
+   bookings on the requested date."
 
-❌ BAD:
-"Was responsible for building an AI framework."
+❌ "Eliminates double-bookings and saves hours of admin time every week."
+   -> projected value stated as accomplished fact
 ```
 
-### Skills Lists
-- Group logically (Languages, AI/Development, Platforms)
-- Order by relevance to target roles
-- Include version numbers for frameworks when significant (Next.js 14, React 19)
+There is no "Impact" field in the content model. This is deliberate.
 
 ---
 
-## 🎨 Formatting Conventions
+## Banned Language
 
-### Contact Information
-```
-Email: halimedetech@gmail.com
-Phone: +1 (904) 252-0927
-Location: Jacksonville, FL 32211
-```
+| Avoid | Why |
+|-------|-----|
+| "Cutting-edge", "revolutionary", "game-changing" | Futurist cliché; signals marketing, not engineering |
+| "Shatter echo chambers", "AI thought process" | Overwrought; describe the mechanism instead |
+| "Enterprise-level/enterprise-grade" | Unsupported scale claim |
+| "Seamlessly", "effortlessly", "powerful" | Filler adjectives that carry no information |
+| "Passionate about", "I'm not just looking for a role" | Cover-letter register; the work should argue for itself |
+| "Guru", "ninja", "rockstar" | Unprofessional |
+| Exclamation points | Not used in this portfolio |
 
-### Social Links
-- Always include: GitHub, LinkedIn, Email
-- Open in new tab with `target="_blank"` and `rel="noopener noreferrer"`
-
-### Date Formats
-- Period ranges: `2024 - Present`, `May 2016 - Jan 2022`
-- Standalone years: `2024`
+Also avoid: "utilize" (use "use"), "leverage" as a verb (use "use" or "apply"), "in order to" (use "to").
 
 ---
 
-## 🚫 Content Restrictions
+## Register
 
-### Never Include
-- Personal political opinions
-- Salary expectations
-- Negative comments about past employers
-- Unverified claims or metrics
-- Confidential client information
+Plain, direct, technically precise. Short declarative sentences. Concrete nouns.
 
-### Always Include
-- Accurate contact information
-- Working links to projects
-- Technology stack used
-- Time periods for experience
+Write as though explaining the system to a competent peer who has not seen it - enough detail to be checkable, no salesmanship.
+
+```markdown
+✅ "A solo operator cannot answer the phone while working on a device. Calls go
+   to voicemail, leads go cold, and there is no record of who tried to reach
+   the business."
+
+❌ "In today's fast-paced world, businesses simply cannot afford to miss a
+   single opportunity to connect with their valued customers."
+```
+
+Sentence case for section headings. Title case only for proper nouns and project names.
+
+---
+
+## Section Guidance
+
+| Section | What it must do |
+|---------|-----------------|
+| **Hero** | State the market position in one line a nontechnical owner understands. No slogans. |
+| **Featured project** | `challenge` = the operational problem. `role` = what Nathaniel personally did. `built` = implemented functionality. `evidence` = what a reader could verify in the repo. |
+| **Capabilities** | Lead with the service; technologies are supporting proof, never the headline. |
+| **Experience** | Action verb + what + scope. No inflated overlapping venture titles. |
+| **Earlier work** | One or two sentences. Label experiments accurately. |
+| **About** | Concise professional narrative. Do not mention schooling, in-progress degrees, or age. Education lists completed credentials only. |
+| **Contact** | Direct and low-friction; address both employers and business owners. |
+
+---
+
+## Punctuation & Encoding
+
+- Use encoding-safe punctuation. Prefer a hyphen surrounded by spaces ( - ) over an em dash in JSON content; avoid smart quotes, ellipsis characters, and non-breaking spaces, which have previously produced mojibake.
+- Escape inner quotes properly in JSON (`\"The Vault\"`).
+- Middle dot separators (`·`) are used in rendered components, not stored in JSON content.
+
+---
+
+## Formatting Conventions
+
+- **Contact**: nathaniel@leisurelifeinteractive.net · +1 (904) 252-0927 · Jacksonville, FL
+- **Dates**: `2024 - Present`, `May 2016 - Jan 2022`
+- **External links**: always `target="_blank"` with `rel="noopener noreferrer"`
+- **Links must resolve.** Verify a URL returns 200 before adding it. If a demo is not hosted, use `liveUrlNote` instead of shipping a dead link.
+
+---
+
+## Never Include
+
+Personal political opinions · salary expectations · negative comments about past employers · unverified claims or metrics · confidential client information · real customer names, phone numbers, or data from client systems.
+
+**Age signals.** Do not add graduation years, "20+ years of experience" style totals, in-progress degrees, or anything else that invites age inference. Experience entries carry dates because they describe the work; nothing else should.

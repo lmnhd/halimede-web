@@ -5,8 +5,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Nathaniel Orange - Portfolio",
-  description: "Senior Full Stack Architect & AI Systems Engineer",
+  title: "Nathaniel Orange - AI Integration Developer",
+  description:
+    "AI Integration Developer building voice agents, operational tools, and vertical business systems with OpenAI Realtime, Twilio, and Next.js.",
 };
 
 export default function RootLayout({

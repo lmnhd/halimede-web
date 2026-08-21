@@ -58,9 +58,9 @@ It is a **static** or **client-side** Next.js application.
 
 ### 🛠 Tech Stack
 - **Framework**: Next.js 15 (App Router)
-- **Styling**: Tailwind CSS 4
+- **Styling**: Tailwind CSS with CSS-variable tokens
 - **Icons**: React Icons (FaXxx components)
-- **Animation**: Framer Motion (if needed)
+- **Animation**: None. `framer-motion` and `simplex-noise` were removed with the animated hero - do not reinstall.
 - **UI Components**: Custom components in `src/components/`
 
 ### 📂 File Structure
@@ -103,40 +103,28 @@ This project demonstrates:
 - Follow voice/tone guidelines in `brand-identity/resources/voice-tone.md`
 
 #### Adding New Projects
-1. Add screenshot to `/public/portfolio_img/ProjectName.png` (1200x630 recommended)
-2. Add project object to `portfolio-data.json` projects array:
-   ```json
-   {
-     "title": "Project Name",
-     "description": "WHAT + HOW + IMPACT in 2-3 sentences",
-     "link": "https://...",
-     "image": "/portfolio_img/ProjectName.png"
-   }
-   ```
-3. Place newest projects FIRST in the array
+1. Screenshots are **optional** - an empty `image` renders a clean typographic card. If adding one, put it in `/public/portfolio_img/` at a consistent landscape crop and strip secrets/customer data first.
+2. Add a `FeaturedProject` object to the `featuredProjects` array in `portfolio-data.json` (see `.github/AGENT_README.md` for the full shape).
+3. **Verify every claim against the actual source repository before writing it.** Set `status` to one of `Production`, `Active development`, `Proof of concept`, `Prototype` - never present a POC as a paid production system.
 
 #### Styling Changes
-- **NEVER hardcode colors** - use CSS variables (`bg-primary`, `text-foreground`)
+- **NEVER hardcode colors** - use CSS variables (`bg-primary`, `text-[var(--muted-foreground)]`)
 - Reference `brand-identity/resources/design-tokens.json` for all styling decisions
 - Follow component patterns in `brand-identity/resources/tech-stack.md`
+- **No animated backgrounds, glow, pulsing, glassmorphism, shadows, or gradient treatments.** See `PDR.md` §4.
 
-### Layout Optimization Priority
-**User has requested Projects section be more prominent.** Consider:
-- Moving Projects section higher in page order (after Hero)
-- Adding visual prominence (gradient backgrounds, badges)
-- See `AGENT_README.md` for detailed implementation options
+### Section Order (app/page.tsx - implemented)
+| Position | Section | ID |
+|----------|---------|-----|
+| 1 | Hero | `#top` |
+| 2 | Selected Work | `#work` |
+| 3 | Capabilities | `#capabilities` |
+| 4 | Experience | `#experience` |
+| 5 | Earlier Work | `#earlier-work` |
+| 6 | About + Education | `#about` |
+| 7 | Contact | `#contact` |
 
-### Section Order Reference (app/page.tsx)
-| Current Position | Section | Recommended Action |
-|------------------|---------|-------------------|
-| 1 | Hero | Keep |
-| 2 | Overview | Consider condensing or moving down |
-| 3 | Experience | Keep |
-| 4 | Education | Keep (inside Experience) |
-| 5 | Skills | Consider condensing |
-| 6 | **Projects** | **⚠️ MOVE HIGHER - Position 2 or 3** |
-| 7 | CTA | Keep |
-| 8 | Footer | Keep |
+Projects already sit directly below the hero. Do not add gradient backgrounds or badges to "increase prominence" - position and depth already provide it.
 
 ---
 

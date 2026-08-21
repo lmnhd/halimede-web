@@ -1,38 +1,55 @@
-'use client';
+import React from "react";
 
-import React from 'react';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+const NAV_LINKS: ReadonlyArray<{ href: string; label: string }> = [
+  { href: "#work", label: "Work" },
+  { href: "#capabilities", label: "Capabilities" },
+  { href: "#experience", label: "Experience" },
+  { href: "#about", label: "About" },
+];
 
-const NavbarManager: React.FC = () => {
+interface NavbarManagerProps {
+  name: string;
+  email: string;
+}
+
+/**
+ * Static server-rendered nav. Links scroll to sections via native anchors, so
+ * no client JavaScript is needed. On narrow screens the link row scrolls
+ * horizontally instead of wrapping or overflowing the viewport.
+ */
+export default function NavbarManager({ name, email }: NavbarManagerProps) {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 print:hidden">
-      <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
-        <Link href="/" className="font-bold text-xl text-primary">
-          Nathaniel Orange
-        </Link>
-        <div className="flex items-center gap-8">
-          <a href="#experience" className="text-sm text-gray-700 hover:text-primary transition-colors font-medium">
-            Experience
-          </a>
-          <a href="#education" className="text-sm text-gray-700 hover:text-primary transition-colors font-medium">
-            Education
-          </a>
-          <a href="#skills" className="text-sm text-gray-700 hover:text-primary transition-colors font-medium">
-            Skills
-          </a>
-          <a href="#projects" className="text-sm text-gray-700 hover:text-primary transition-colors font-medium">
-            Projects
-          </a>
-          <a href="mailto:halimedetech@gmail.com">
-            <Button variant="default" size="sm" className="bg-primary hover:bg-blue-700 text-white">
-              Contact
-            </Button>
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur-sm print:hidden">
+      <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+        <a
+          href="#top"
+          className="shrink-0 text-sm font-semibold tracking-tight text-foreground"
+        >
+          {name}
+        </a>
+
+        <div className="flex min-w-0 items-center gap-5">
+          <ul className="hidden items-center gap-5 md:flex">
+            {NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className="text-sm text-[var(--muted-foreground)] transition-colors hover:text-foreground"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href={`mailto:${email}`}
+            className="inline-flex h-9 shrink-0 items-center rounded-sm bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-[var(--primary-hover)]"
+          >
+            Contact
           </a>
         </div>
       </div>
     </nav>
   );
-};
-
-export default NavbarManager;
+}

@@ -1,9 +1,10 @@
 # Tech Stack & Implementation Rules - Nathaniel Orange Portfolio
 
-This document defines the **mandatory** technology choices and implementation patterns for the Simple-Portfolio project.
+**Updated**: 2026-08-10. Defines the **mandatory** technology choices and implementation patterns for Simple-Portfolio.
 
 ## 🎯 Project Purpose
-A professional portfolio website showcasing Nathaniel Orange's skills as a Full Stack Developer, Vertical AI Systems Designer, and Automation Engineer.
+
+A static portfolio presenting Nathaniel Orange as an **AI Integration Developer building voice agents, operational tools, and vertical business systems** - written for hiring managers and small-business buyers at the same time.
 
 ---
 
@@ -11,19 +12,19 @@ A professional portfolio website showcasing Nathaniel Orange's skills as a Full 
 
 | Layer | Technology | Notes |
 |-------|------------|-------|
-| **Framework** | Next.js 15 (App Router) | Static export, no backend |
-| **Language** | TypeScript | Strict mode, no `any` types |
-| **Styling** | Tailwind CSS 4 | Utility-first, CSS variables |
-| **UI Components** | Custom + shadcn/ui patterns | Radix primitives where needed |
-| **Icons** | React Icons (`react-icons`) | FaXxx components (Font Awesome) |
-| **Animation** | Framer Motion (optional) | Hero background uses simplex-noise |
-| **Data** | `portfolio-data.json` | All content is data-driven |
+| **Framework** | Next.js 15 (App Router) | Fully static, no backend |
+| **Language** | TypeScript | Strict mode, no `any` |
+| **Styling** | Tailwind CSS | Utility-first over CSS variables |
+| **UI Components** | Custom + shadcn/ui patterns | Radix `Slot` for the button |
+| **Icons** | React Icons (`react-icons`) | `FaXxx` (Font Awesome) |
+| **Fonts** | `next/font` (Inter) | Self-hosted, no network request |
+| **Data** | `app/portfolio-data.json` | All content is data-driven |
+
+**Animation: none.** `framer-motion` and `simplex-noise` were removed with the animated hero. Do not reinstall them.
 
 ---
 
-## 🚫 Forbidden Technologies
-
-**DO NOT** import or use these in this project:
+## 🚫 Forbidden
 
 | Category | Forbidden |
 |----------|-----------|
@@ -31,98 +32,108 @@ A professional portfolio website showcasing Nathaniel Orange's skills as a Full 
 | Database | Prisma, PostgreSQL, MongoDB, Supabase |
 | Backend | API routes with business logic, serverless functions |
 | CSS | Bootstrap, styled-components, CSS Modules |
+| Animation | Animated background libraries, canvas effects, scroll-reveal |
 | Legacy | jQuery, class components |
 
 ---
 
 ## Implementation Guidelines
 
-### 1. Tailwind CSS Usage
+### 1. Tailwind + CSS variables
 
 ```tsx
-// ✅ CORRECT: Use CSS variables from globals.css
+// ✅ Token-backed utilities
 <div className="bg-primary text-primary-foreground">
 
-// ✅ CORRECT: Use design token classes
-<button className="px-8 py-3 font-semibold text-white rounded-lg bg-primary hover:bg-blue-700">
+// ✅ Arbitrary-value syntax for tokens without a Tailwind mapping
+<p className="text-[var(--muted-foreground)]">
+<div className="bg-[var(--surface)] border-[var(--border-strong)]">
 
-// ❌ WRONG: Hardcoded hex values
-<div style={{ backgroundColor: '#2962FF' }}>
+// ❌ Hardcoded hex
+<div style={{ backgroundColor: '#1a4fd6' }}>
 ```
 
-**CSS Variable Reference** (from `globals.css`):
-- `--primary`: `#2962FF` (Electric blue)
-- `--foreground`: `#18181B` (Near black)
-- `--background`: `#FFFFFF` (White)
-- `--muted`: `#F4F4F5` (Light gray)
-- `--border`: `#E4E4E7` (Border gray)
+**CSS variables** (`app/globals.css`):
 
-### 2. Component Patterns
+| Variable | Value | Use |
+|----------|-------|-----|
+| `--primary` | `#1a4fd6` | Links, focus, one CTA |
+| `--primary-hover` | `#143fae` | CTA hover |
+| `--primary-subtle` | `#eef2fd` | Production status chip |
+| `--foreground` | `#14161a` | Primary text |
+| `--muted-foreground` | `#5f6570` | Secondary text |
+| `--background` | `#ffffff` | Base |
+| `--surface` | `#fafaf9` | Alternating section tint |
+| `--surface-strong` | `#f4f4f2` | Neutral status chip |
+| `--border` | `#e3e3e0` | Hairlines |
+| `--border-strong` | `#cfcfcb` | Secondary button border |
+| `--radius` | `0.25rem` | `rounded-sm` |
 
-**Server Components (default)**:
-- All page components are Server Components
-- Data fetching happens at build time from `portfolio-data.json`
-- No `'use client'` unless interactivity required
+### 2. Component patterns
 
-**Client Components**:
-- Use `'use client'` directive only when necessary
-- Current client components: `NavbarManager`, `DownloadButton`, `WavyBackground`
+**Server Components by default.** `app/page.tsx` is a Server Component and must stay one. Content is read from JSON at build time.
 
-### 3. Data-Driven Architecture
+**There are currently zero client components.** The nav uses native anchors, so no `'use client'` is needed anywhere. Add the directive only if genuine interactivity is introduced - and prefer a CSS or native-HTML solution first.
 
-All portfolio content comes from `app/portfolio-data.json`:
+### 3. Data-driven architecture
 
 ```tsx
-// ✅ CORRECT: Import and type the data
-import portfolioData from './portfolio-data.json';
-import { PortfolioData } from './types';
+import portfolioData from "./portfolio-data.json";
+import type { PortfolioData } from "./types";
 
-const data: PortfolioData = portfolioData;
-const { personalInfo, experience, projects } = data;
+const data: PortfolioData = portfolioData as PortfolioData;
+const { personalInfo, featuredProjects, capabilities } = data;
 ```
 
-**Type Definitions** (from `app/types.ts`):
-- `PortfolioData` - Root interface
-- `PersonalInfo` - Name, contact, social links
-- `Experience` - Job history with technologies
-- `Project` - Portfolio projects with images
-- `Skills` - Languages, AI tools, platforms
-
-### 4. Image Handling
+Components import types via the `@portfolio/types` alias (mapped in `tsconfig.json`):
 
 ```tsx
-// ✅ CORRECT: Next.js Image with proper sizing
+import type { FeaturedProject } from "@portfolio/types";
+```
+
+**Type definitions** (`app/types.ts`): `PortfolioData` (root), `PersonalInfo`, `About`, `FeaturedProject`, `EarlierProject`, `ProjectStatus`, `CapabilityGroup`, `Experience`, `Education`.
+
+`ProjectStatus` is a closed union - keep it that way so a POC cannot be typed as production.
+
+### 4. Image handling
+
+```tsx
 <Image
-  src="/portfolio_img/Lyric_Lab_1.png"
-  alt="Project screenshot"
-  fill
-  className="object-cover"
-  sizes="(max-width: 768px) 100vw, 33vw"
+  src={project.image}
+  alt={project.imageAlt || `${project.title} interface`}
+  width={1600}
+  height={1000}
+  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 900px"
+  className="h-auto w-full"
 />
-
-// Images stored in: /public/portfolio_img/
-// Available: Halimede.png, Keepit.png, LeisureLife.png, Lyric_Lab_1.png, Subkitz.png
 ```
 
-### 5. Button Variants
+- Project images are **optional**; an empty `image` renders a typographic card with no placeholder.
+- Store in `/public/portfolio_img/`. `width`/`height` reserve layout space at roughly the right ratio; `h-auto w-full` renders each image at its true aspect ratio, so screenshots are never distorted. Aim for a broadly consistent landscape crop (current screenshots are ~3:2) rather than forcing an exact ratio.
+- The headshot uses explicit `width`/`height` of 128 with `priority`.
+- Real screenshots only. Crop out secrets and customer data.
 
-Use the button component from `@/components/ui/button`:
+### 5. Buttons
+
+Prefer the shared component for real `<button>` elements:
 
 ```tsx
-// Primary (solid blue)
-<Button variant="default">Contact Me</Button>
-
-// Outline
-<Button variant="outline">View Resume</Button>
-
-// Ghost (transparent)
-<Button variant="ghost">Learn More</Button>
-
-// Hero style (glassmorphism)
-<Button className="px-8 py-4 text-lg font-semibold text-white transition-all duration-300 border rounded-full bg-white/20 backdrop-blur-sm border-white/30 hover:bg-white/30 hover:-translate-y-1">
-  Contact Me
-</Button>
+<Button variant="default">Contact</Button>
+<Button variant="outline">Secondary</Button>
+<Button variant="ghost">Tertiary</Button>
 ```
+
+Navigational actions are anchors styled directly, since a link should not be a `<button>`:
+
+```tsx
+// Primary action
+<a className="inline-flex h-11 items-center rounded-sm bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-[var(--primary-hover)]">
+
+// Secondary action
+<a className="inline-flex h-11 items-center rounded-sm border border-[var(--border-strong)] px-6 text-sm font-medium transition-colors hover:bg-[var(--surface)]">
+```
+
+No glassmorphism, no `rounded-full` on buttons, no translate/scale hovers.
 
 ---
 
@@ -130,33 +141,64 @@ Use the button component from `@/components/ui/button`:
 
 ```
 app/
-  page.tsx              # Main portfolio page (Server Component)
-  layout.tsx            # Root layout
-  globals.css           # CSS variables and Tailwind imports
-  portfolio-data.json   # ALL portfolio content
-  types.ts              # TypeScript interfaces
+  page.tsx              # Composition only (Server Component)
+  layout.tsx            # Root layout, Inter via next/font, metadata
+  globals.css           # Tokens, focus, reduced-motion, print
+  portfolio-data.json   # ALL content
+  types.ts              # All interfaces (@portfolio/types)
 
 src/
   components/
-    portfolio/          # Portfolio-specific components
-      NavbarManager.tsx   # Fixed navigation (Client)
-      DownloadButton.tsx  # Resume download (Client)
-      AnimatedSection.tsx # Scroll animations
-    ui/                 # Generic UI components
-      button.tsx          # Button with variants
-      wavy-background.tsx # Hero animation (Client)
-    FeatureCard.tsx     # Reusable card component
+    portfolio/
+      NavbarManager.tsx      # Fixed nav (server-rendered)
+      Hero.tsx               # Compact hero
+      Section.tsx            # Section shell (eyebrow/title/intro)
+      FeaturedProjectCard.tsx# Case-study card
+      CapabilitiesGrid.tsx
+      ExperienceList.tsx
+      EarlierProjectList.tsx
+      AboutSection.tsx
+      StatusBadge.tsx
+    ui/
+      button.tsx
+  lib/utils.ts
 
 public/
-  portfolio_img/        # Project screenshots
-  headshot.jpg          # Profile photo
+  portfolio_img/        # Project screenshots (optional)
+  headshot.jpg
 ```
+
+Keep every file well under the 500-line limit. `page.tsx` composes; it does not hold markup for a whole section.
 
 ---
 
-## Performance Considerations
+## Accessibility Requirements
 
-1. **Static Export**: This site can be statically exported (`output: 'export'`)
-2. **Image Optimization**: Use Next.js `<Image>` component with proper `sizes`
-3. **Font Loading**: System font stack for zero network requests
-4. **Animation**: WavyBackground uses canvas - disable on mobile if performance issues
+- One `h1`; no skipped heading levels.
+- Global `:focus-visible` ring (2px, offset 2px) - do not remove it.
+- `[id]` carries `scroll-margin-top: 5rem` so anchors clear the fixed nav.
+- Meaningful `alt` text; decorative icons get `aria-hidden="true"`.
+- `prefers-reduced-motion` is honored globally.
+- Verify long technical labels (stack lists, channel lists) at 320px width.
+
+---
+
+## Validation
+
+Never start a dev server.
+
+```bash
+npx tsc --noEmit
+npx next build
+```
+
+`next lint` is **not configured** and prompts interactively - do not run it in automation or add ESLint config without asking.
+
+---
+
+## Performance
+
+1. The page renders fully static with no client JavaScript for content.
+2. Use `next/image` with accurate `sizes`.
+3. Inter is self-hosted through `next/font`.
+4. No canvas, no animation loops, no scroll listeners.

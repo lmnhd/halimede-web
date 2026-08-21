@@ -2,90 +2,334 @@
   "personalInfo": {
     "name": "Nathaniel Orange",
     "company": "Halimede AI",
-    "title": "Full Stack Developer | Vertical AI Systems Designer | Automation Engineer",
-    "email": "halimedetech@gmail.com",
+    "title": "AI Integration Developer",
+    "positioning": "AI Integration Developer building voice agents, operational tools, and vertical business systems.",
+    "valueProposition": "I build systems that answer the phone, capture the lead, and give the owner a place to manage what happens next. Recent work centers on OpenAI Realtime voice agents wired into Twilio, paired with the dashboards and data layers that make them useful to a working business.",
+    "availability": "Jacksonville, FL - available for full-time roles and client work",
+    "email": "nathaniel@leisurelifeinteractive.net",
     "phone": "+1 (904) 252-0927",
-    "location": "Jacksonville, FL 32211",
+    "location": "Jacksonville, FL",
     "github": "https://github.com/lmnhd",
     "linkedin": "https://www.linkedin.com/in/nathaniel-orange-a217a9a/",
-    "companyLinkedin": "https://www.linkedin.com/company/105838753/admin/dashboard/"
+    "companyLinkedin": "https://www.linkedin.com/company/105838753/"
   },
-  "coverLetter": {
-    "title": "Why I'm Your Next AI Innovation Lead",
+  "about": {
+    "title": "About",
     "paragraphs": [
-      "As an AI framework architect and full-stack developer with a passion for pushing the boundaries of artificial intelligence, I bring a unique blend of technical expertise and creative problem-solving to the table. My recent work on the Ajantic Framework—a sophisticated multi-agent AI system—demonstrates my ability to architect and implement complex AI solutions that drive real business value.",
-      "What sets me apart is my diverse background spanning technology, business operations, and creative industries. This multifaceted experience allows me to bridge the gap between technical innovation and practical business applications. With over 6 years of experience in workflow automation at Fidelity National Financial Group and my current role leading AI development initiatives, I've consistently delivered solutions that transform business operations.",
-      "I'm particularly excited about the potential to contribute to your team's cutting-edge work in AI automation. My experience in developing scalable, multi-agent systems aligns perfectly with your mission to push the boundaries of what's possible with AI. Currently pursuing my Computer Science degree at University of Phoenix while actively developing enterprise-level applications, I bring both theoretical knowledge and practical expertise to the table.",
-      "I'm not just looking for a role—I'm seeking to be part of a team that's shaping the future of AI. My track record of successful project delivery, combined with my passion for AI innovation and ability to adapt to emerging technologies, makes me an ideal candidate to help drive your next generation of AI solutions."
+      "I build AI systems for businesses that run on phone calls and follow-up. Most of my current work is realtime voice: connecting Twilio Media Streams to the OpenAI Realtime API, giving the model tools it can actually call, and making sure a missed call turns into a record someone can act on.",
+      "Before AI work, I spent six years in systems automation at Fidelity National Financial Group, writing automation and workflow tooling against SQL Server and internal line-of-business systems. That background shapes how I approach AI projects: the model is one component, and the operational plumbing around it decides whether the thing is useful.",
+      "Earlier still, I built web applications for music artists and small businesses. That creative work is where the interest in generative systems started, and a few experiments from that period are included below."
     ]
   },
+  "featuredProjects": [
+    {
+      "slug": "leisure-life-interactive",
+      "title": "Leisure Life Interactive",
+      "businessContext": "Travel agency selling cruises and group vacation packages",
+      "summary": "A travel operations and customer-conversion platform covering deal publishing, group campaign management, and an assisted booking workflow with operator oversight.",
+      "challenge": "A small travel agency competes against large booking engines while running on manual quoting and follow-up. Deals need to stay current, group trips need coordination across many travelers, and booking questions arrive around the clock when no agent is available.",
+      "role": "Sole developer. Designed and implemented the application architecture, the campaign and booking-assistant subsystems, the voice layer, and the AWS and Vercel infrastructure around them.",
+      "status": "Production",
+      "statusNote": "Deployed and under active development. This is my most complete system.",
+      "year": "2022 - Present",
+      "built": [
+        "Group campaign system with per-campaign landing pages, briefs, email broadcast and scheduling, idea voting, and analytics events",
+        "Booking assistant with guest flows: availability checks, callbacks, draft state, continue-later, reminders, and agent claim/dismiss handling",
+        "Operator surfaces including an operator chat copilot, directive review and apply, and booking-change acknowledgement",
+        "Realtime voice sessions over the OpenAI Realtime API, including a hybrid mode that uses the realtime model purely for speech-to-text and text-to-speech while reasoning runs through the standard chat pipeline",
+        "Automated cruise deal refresh that stores a generated payload in DynamoDB so production reads never scrape or call AI providers during page render"
+      ],
+      "evidence": [
+        "Voice endpoints for session minting, hybrid STT/TTS sessions, tool dispatch, and TTS under app/api/voice",
+        "Booking-assistant API surface spanning availability, claim, callback, reminders, drafts, and custom email composition",
+        "Campaign API covering briefs, landing pages, email scheduling, directives, and page-view analytics",
+        "Deal refresh pipeline documented in the repository, writing to a DynamoDB app cache table"
+      ],
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "OpenAI Realtime API",
+        "Vercel AI SDK",
+        "AWS DynamoDB",
+        "AWS S3",
+        "Prisma",
+        "Clerk",
+        "Playwright"
+      ],
+      "channels": [
+        "Web",
+        "Browser voice",
+        "Email"
+      ],
+      "liveUrl": "https://www.leisurelifevacations.net/voice-assistant",
+      "image": "/portfolio_img/leisure-life.png",
+      "imageAlt": "The Leisure Life Cruise Concierge voice demo, showing a push-to-talk control in a ready state, a live transcript of the spoken conversation, and a session panel listing the realtime model, skill, and transport status."
+    },
+    {
+      "slug": "usa-pawn-the-vault",
+      "title": "USA Pawn - \"The Vault\"",
+      "businessContext": "Independent pawn and retail shop, Jacksonville, FL",
+      "summary": "An AI phone and operations system for a pawn shop: a realtime voice agent that answers calls and books visits, plus an owner dashboard covering leads, inventory, staff accountability, and conversation review.",
+      "challenge": "A pawn shop loses customers to unanswered calls and after-hours drift, and has no online inventory or appraisal path. Staff attendance and item intake are tracked manually.",
+      "role": "Sole developer. Built the voice relay server, the Next.js application and its API layer, the DynamoDB data model, and the owner and staff interfaces.",
+      "status": "Proof of concept",
+      "statusNote": "Built as a working demonstration to pitch the business. Runs on scraped and mock inventory data; not operating as a paid production client system.",
+      "year": "2026",
+      "built": [
+        "Fastify voice relay bridging Twilio Media Streams to the OpenAI Realtime API over WebSocket, with interruption handling, audio truncation, and a mark queue to keep playback in sync",
+        "Voice tools the model calls during a live call: schedule_visit with field validation and audit persistence, and check_store_status for real-time open/closed answers instead of guessing from the prompt",
+        "AI appraisal flow accepting up to six labeled photos, returning condition, material and purity assessment against live metal spot prices, and creating a lead from every appraisal",
+        "Owner dashboard with leads, staff activity, inventory management, conversation review grouped by customer and case, agent configuration, and staged data resets",
+        "Staff clock-in with daily rotating SHA-256 QR tokens, server-side timestamps, and automated compliance flagging for invalid tokens, long shifts, and missed clock-outs"
+      ],
+      "evidence": [
+        "674-line realtime voice server (backend/realtime_voice/server.js) implementing the Twilio media-stream bridge, tool dispatch, and interruption handling",
+        "Twilio voice and message webhooks plus a realtime-session endpoint issuing ephemeral browser credentials",
+        "Twenty API routes including appraise, inventory search, leads, schedule, staff-log, store-status, and agent-config",
+        "Repository FEATURES.md maintained with a code-accurate corrections section"
+      ],
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "OpenAI Realtime API",
+        "Twilio Voice",
+        "Twilio Media Streams",
+        "Fastify",
+        "AWS DynamoDB",
+        "Docker"
+      ],
+      "channels": [
+        "Phone",
+        "Web chat",
+        "Browser voice",
+        "SMS"
+      ],
+      "liveUrl": "https://usa-pawn-holdings.vercel.app",
+      "image": "/portfolio_img/usa-pawn.png",
+      "imageAlt": "The Merrill Vault Assistant chat surface on the USA Pawn site, showing a live gold, silver, and platinum price ticker, General and Appraisal conversation modes, and quick actions for checking hours, browsing inventory, scheduling a visit, and loan terms."
+    },
+    {
+      "slug": "linda-cell-phone-repairs",
+      "title": "LINDA - Cell Phone Repairs",
+      "businessContext": "Solo-operator mobile phone repair business, Jacksonville, FL",
+      "summary": "An AI front desk for a one-person repair shop: it answers calls, texts, and web chat, books real appointments, and adapts what it tells customers based on the owner's current status.",
+      "challenge": "A solo operator cannot answer the phone while working on a device. Calls go to voicemail, leads go cold, and there is no record of who tried to reach the business or what they wanted.",
+      "role": "Sole developer. Built the voice relay, the Next.js application, the AWS Lambda SMS pipeline, the DynamoDB schema, and the owner dashboard.",
+      "status": "Proof of concept",
+      "statusNote": "Built as a client demonstration, not a paid production deployment.",
+      "year": "2026",
+      "built": [
+        "Realtime voice relay connecting Twilio Media Streams to the OpenAI Realtime API, with interrupt handling and owner-configured voice selection",
+        "Twilio Programmable Voice webhook path using speech gathering with OpenAI TTS playback and an Amazon Polly fallback when TTS fails",
+        "Owner dashboard with six status modes that change agent behavior mid-conversation, configurable agent name and voice, and owner bulletins the agent weaves into replies",
+        "Appointment booking into DynamoDB with collision checks against existing bookings on the requested date",
+        "Parallel AWS Lambda pipeline for SMS and voice via API Gateway, sharing the same DynamoDB tables and OpenAI function schemas as the web path"
+      ],
+      "evidence": [
+        "Realtime voice relay server implementing the Twilio media-stream bridge with interrupt_response enabled",
+        "API routes for twilio-voice, twilio-sms, chat, tts and tts/stream, state, leads, chat-logs, and realtime-session",
+        "Lambda handlers dispatcher.py, state_manager.py, and scheduler.py with deployment and IAM setup documented",
+        "Connection and end-to-end test scripts for OpenAI, Twilio, and DynamoDB with recorded results"
+      ],
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "OpenAI Realtime API",
+        "OpenAI TTS",
+        "Twilio Voice",
+        "Twilio SMS",
+        "AWS Lambda",
+        "AWS DynamoDB",
+        "Python"
+      ],
+      "channels": [
+        "Phone",
+        "SMS",
+        "Web chat",
+        "Browser voice"
+      ],
+      "liveUrl": "https://emperor-linda-cell-phone-repairs.vercel.app/",
+      "image": "/portfolio_img/emperor-linda.png",
+      "imageAlt": "The EmperorLinda agent messaging surface, with a prompt reading \"Welcome, need your phone repaired fast?\" above a combined text and microphone input for starting a typed or spoken conversation."
+    }
+  ],
+  "capabilities": [
+    {
+      "name": "Realtime voice and conversational systems",
+      "description": "Phone and browser agents that hold a live conversation, handle interruption cleanly, and call tools mid-call to check real state or book something.",
+      "technologies": [
+        "OpenAI Realtime API",
+        "Twilio Voice",
+        "Twilio Media Streams",
+        "WebRTC",
+        "WebSockets",
+        "OpenAI TTS"
+      ]
+    },
+    {
+      "name": "AI workflow and tool integration",
+      "description": "Giving models a defined set of tools and the validation around them, so an assistant can act on business data instead of describing what it would do.",
+      "technologies": [
+        "OpenAI API",
+        "Anthropic Claude",
+        "Vercel AI SDK",
+        "Function/tool calling",
+        "Structured output"
+      ]
+    },
+    {
+      "name": "Business operations and internal dashboards",
+      "description": "The operator side of an AI system: lead capture, conversation review, inventory and scheduling, staff accountability, and configuration owners can change without a developer.",
+      "technologies": [
+        "React",
+        "Next.js App Router",
+        "AWS DynamoDB",
+        "Prisma",
+        "SQL Server",
+        "Role-based access"
+      ]
+    },
+    {
+      "name": "Full-stack and cloud implementation",
+      "description": "Building and shipping the whole system - application, data layer, background jobs, and the infrastructure it runs on.",
+      "technologies": [
+        "TypeScript",
+        "Node.js",
+        "Python",
+        "C#",
+        "AWS Lambda",
+        "AWS S3",
+        "Vercel",
+        "Docker"
+      ]
+    }
+  ],
   "experience": [
     {
       "title": "Founder & Lead Developer",
       "company": "Halimede AI",
       "period": "2024 - Present",
-      "description": "Founded Halimede AI, focusing on developing cutting-edge AI solutions and frameworks. Leading the development of the Ajantic Framework, a sophisticated multi-agent AI system designed for building and deploying advanced AI solutions. Leveraging multiple AI providers (OpenAI, Anthropic, Amazon Bedrock, Azure AI) along with Langchain JS and Vercel AI SDK to create powerful AI applications. Implemented voice synthesis and processing using Eleven Labs, enabling natural language interactions and multi-modal AI capabilities. Features include dynamic agent spawning, team orchestration, and workflow automation, with seamless integration of multiple AI agents working together to solve complex problems.",
+      "description": "Build AI integration systems for small and mid-sized businesses, focused on realtime voice agents and the operational tooling around them. Recent engagements include the USA Pawn and LINDA voice systems described above, both built end to end from the Twilio and OpenAI Realtime layer through to the owner dashboard.",
       "technologies": [
-        "OpenAI",
-        "Anthropic",
-        "Amazon Bedrock",
-        "Azure AI",
-        "Eleven Labs",
-        "Langchain JS",
-        "Vercel AI",
+        "OpenAI Realtime API",
+        "Twilio",
         "Next.js",
-        "TypeScript"
+        "TypeScript",
+        "AWS"
       ]
-    },
-    {
-      "title": "Lead Developer",
-      "company": "The Ajantic Project",
-      "period": "2023 - Present",
-      "description": "Architected and developed the Ajantic Framework, an innovative AI framework enabling dynamic agent creation and team orchestration. Led the implementation of core features including multi-model provider support (OpenAI, Anthropic, Mistral), voice integration capabilities, and automated workflow systems. Successfully deployed the framework in various enterprise applications.",
-      "technologies": ["AI Development", "React", "Node.js", "AWS"]
     },
     {
       "title": "Full Stack Developer",
       "company": "Leisure Life Vacations LLC",
       "period": "Aug 2022 - Present",
-      "description": "Full Stack Development utilizing Node.js, React, Next.js, Angular, Prisma, MongoDB, MySQL, Google Firebase, Azure, and AWS. Leading the development of applications with a focus on workflow automation and team collaboration. Developed the Ajantic Framework, a sophisticated multi-agent AI framework for building and deploying advanced AI solutions."
+      "description": "Sole developer of the Leisure Life Interactive platform. Built the group campaign system, the assisted booking workflow with operator oversight, the realtime voice layer, and the automated deal refresh pipeline. Responsible for the application architecture and the AWS and Vercel infrastructure.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "AWS DynamoDB",
+        "Prisma",
+        "Clerk",
+        "Vercel"
+      ]
     },
     {
       "title": "Systems Automation Developer",
       "company": "Fidelity National Financial Group",
       "period": "May 2016 - Jan 2022",
-      "description": "Systems Automation Development & Management Systems. Developed automation scripts using vb.net, C#, BPA Automate, and SQL Server. Collaborated with QA teams to create and refine workflows, enhancing productivity and efficiency."
+      "description": "Built automation scripts and workflow tooling for title and mortgage operations using VB.NET, C#, BPA Automate, and SQL Server. Worked with QA teams to refine and maintain automated workflows across internal line-of-business systems.",
+      "technologies": [
+        "VB.NET",
+        "C#",
+        "SQL Server",
+        "BPA Automate"
+      ]
     },
     {
       "title": "Lead Developer",
       "company": "Halimede Technology LLC",
       "period": "2012 - 2014",
-      "description": "Lead Developer for multiple web applications including MixTape Machine and Meter Masters. Built full-stack solutions using ASP.NET MVC, SQL Server, and modern front-end technologies. Developed Gear SMS app for Samsung Gear 2 smartwatch using Tizen SDK and JavaScript."
+      "description": "Lead developer on several web applications including MixTape Machine and Meter Masters. Built full-stack solutions with ASP.NET MVC and SQL Server, and a Gear SMS app for the Samsung Gear 2 smartwatch using the Tizen SDK.",
+      "technologies": [
+        "ASP.NET MVC",
+        "C#",
+        "SQL Server",
+        "JavaScript",
+        "Tizen SDK"
+      ]
     },
     {
       "title": "IT Administrator & Web Developer",
       "company": "Winners Inc.",
       "period": "2010 - 2012",
-      "description": "IT Administration and Web Development. Managed network infrastructure and developed web solutions using PHP, MySQL, JavaScript/jQuery. Implemented and maintained company websites and databases."
+      "description": "Managed network infrastructure and built and maintained company websites and databases using PHP, MySQL, and JavaScript.",
+      "technologies": [
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "jQuery"
+      ]
     },
     {
       "title": "Freelance Developer",
-      "company": "Self-Employed",
+      "company": "Self-employed",
       "period": "2008 - 2016",
-      "description": "Developed various web applications and sites for music artists and businesses.",
+      "description": "Built web applications and sites for music artists and small businesses.",
       "projects": [
-        "Full-stack ASP.NET MVC website with content management system",
+        "Full-stack ASP.NET MVC website with a content management system",
         "Online audio mixing service platform with automated scheduling",
         "Custom e-commerce solutions with payment integration"
       ]
     }
   ],
-  "education": [
+  "earlierProjects": [
     {
-      "school": "University of Phoenix",
-      "period": "2024 - Present",
-      "degree": "Computer Science"
+      "slug": "concept-alchemy",
+      "title": "Concept Alchemy",
+      "summary": "A lyric exploration tool that navigates concepts by semantic similarity rather than keyword match, using vector search over embedded phrases.",
+      "status": "Prototype",
+      "year": "2026",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "pgvector",
+        "OpenAI embeddings"
+      ],
+      "liveUrl": "https://concept-alchemy.vercel.app/",
+      "repositoryUrl": "https://github.com/lmnhd/ConceptAlchemy"
     },
+    {
+      "slug": "devils-advocate",
+      "title": "Devil's Advocate",
+      "summary": "A multi-agent debate system that runs opposing agents against a claim to surface counter-arguments and gaps, with debate history persisted to DynamoDB.",
+      "status": "Prototype",
+      "year": "2026",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "Multi-agent orchestration",
+        "AWS DynamoDB"
+      ],
+      "liveUrl": "https://devils-advocate-theta.vercel.app/",
+      "repositoryUrl": "https://github.com/lmnhd/DevilsAdvocate"
+    },
+    {
+      "slug": "blockarized-ai-lab",
+      "title": "Blockarized AI Lab",
+      "summary": "A visual node editor for composing prompt chains from reusable blocks, routing steps across multiple LLM providers with step-by-step execution tracking.",
+      "status": "Proof of concept",
+      "year": "2025",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "OpenAI",
+        "Anthropic",
+        "Together AI"
+      ],
+      "liveUrl": "https://blockarized-ai-lab-poc.vercel.app/",
+      "repositoryUrl": "https://github.com/lmnhd/BlockarizedAILab-POC"
+    }
+  ],
+  "education": [
     {
       "school": "American Public University",
       "period": "2015 - 2016",
@@ -95,156 +339,6 @@
       "school": "Kaplan University",
       "period": "2013 - 2014",
       "degree": "Information Technology"
-    }
-  ],
-  "skills": {
-    "languages": [
-      "TypeScript",
-      "C#",
-      "JavaScript",
-      "Python",
-      "PHP",
-      "Java",
-      "VB.NET",
-      "HTML",
-      "CSS",
-      "SQL"
-    ],
-    "aiAndDevelopment": [
-      "Next.js 14",
-      "React 19",
-      "OpenAI API",
-      "Anthropic Claude",
-      "Amazon Bedrock",
-      "Azure AI Services",
-      "Eleven Labs Voice AI",
-      "Langchain JS",
-      "Vercel AI SDK",
-      "Angular",
-      ".NET Core",
-      "Prisma",
-      "Entity Framework",
-      "Tailwind CSS"
-    ],
-    "platforms": [
-      "AWS",
-      "Azure",
-      "Google Firebase",
-      "SQL Server",
-      "MongoDB",
-      "MySQL",
-      "GitHub",
-      "Docker",
-      "Git"
-    ]
-  },
-  "projects": [
-    {
-      "title": "Concept Alchemy",
-      "audience": "Songwriters, Poets, and Creative Writers",
-      "description": "An immersive lyric exploration engine that transcends traditional rhyme dictionaries by leveraging vector semantics. This tool maps the 'DNA' of language, allowing creators to navigate through concepts based on emotional weight, imagery, and thematic resonance rather than just keywords.",
-      "highlights": [
-        "Vector-based semantic navigation using pgvector",
-        "Multi-dimensional concept blending (Emotion, Attitude, Style, Imagery)",
-        "Real-time 'Agent Neural Stream' visualizing the AI's thought process",
-        "Interactive exploration of lyrical possibilities"
-      ],
-      "capabilities": [
-        {
-          "name": "Semantic Blend",
-          "description": "Dial in the exact emotional frequency of your lyrics using sliding scales for precision nuance"
-        },
-        {
-          "name": "Vector Search",
-          "description": "Find conceptual matches that share the same 'vibe' even if they share zero words"
-        },
-        {
-          "name": "Neural Stream",
-          "description": "Watch the AI 'think' as it weighs 10+ stylistic vectors to unearth the perfect phrase"
-        }
-      ],
-      "impact": [
-        "Unlocks 'writer's block' by providing conceptually related creative jumping-off points",
-        "Visualizes the hidden semantic connections between disparate ideas"
-      ],
-      "link": "https://concept-alchemy.vercel.app/",
-      "github": "https://github.com/lmnhd/ConceptAlchemy",
-      "image": "/portfolio_img/Concept_Alchemy.png"
-    },
-    {
-      "title": "Devil's Advocate",
-      "audience": "Researchers, Analysts, and Critical Thinkers",
-      "description": "A high-performance multi-agent debate system designed to shatter echo chambers. This platform orchestrates real-time, adversarial debates between AI agents ('Believer' vs. 'Skeptic') to rigorously stress-test claims, expose cognitive biases, and provide a 360-degree view of any topic.",
-      "highlights": [
-        "Real-time dual-perspective conversational streams",
-        "Live 'credibility scoring' and evidence tracking",
-        "Multi-agent orchestration (Believer, Skeptic, Judge)",
-        "DynamoDB persistence for debate history"
-      ],
-      "capabilities": [
-        {
-          "name": "Adversarial Analysis",
-          "description": "Instantly generates counter-arguments to challenge assumptions"
-        },
-        {
-          "name": "Bias Detection",
-          "description": "Identifies logical fallacies and cognitive biases in real-time"
-        },
-        {
-          "name": "Fact Checking",
-          "description": "Cross-references claims against known data points"
-        }
-      ],
-      "impact": [
-        "Promotes critical thinking by presenting steel-manned opposing views",
-        "Reduces misinformation spread by highlighting analytical gaps"
-      ],
-      "link": "https://devils-advocate-theta.vercel.app/",
-      "github": "https://github.com/lmnhd/DevilsAdvocate",
-      "image": "/portfolio_img/Devils_Advocate.png"
-    },
-    {
-      "title": "BlockarizedAILab POC",
-      "audience": "For music producers and songwriters",
-      "description": "A sophisticated visual prompt engineering platform that pioneers the 'Modular Prompt' architecture. This system deconstructs complex LLM interactions into reusable, chainable nodes, enabling granular control over AI behaviors. Users can visually construct sophisticated prompt logic, integrating various AI models and RAG data sources to build highly specialized, context-aware generation pipelines without writing code.",
-      "highlights": [
-        "Visual node-based workflow editor for AI pipeline construction",
-        "Implementation of 'Modular Prompt' architecture",
-        "Multi-provider LLM integration (OpenAI, Anthropic, Together AI)",
-        "Granular control over prompt parameters and chain-of-thought sequencing",
-        "Real-time workflow execution with step-by-step result tracking"
-      ],
-      "capabilities": [
-        {
-          "name": "Modular Prompt Engine",
-          "description": "Break down complex tasks into atomic, reusable prompt nodes that can be chained, reused, and optimized individually"
-        },
-        {
-          "name": "Visual Logic Builder",
-          "description": "Drag-and-drop canvas for designing non-linear prompt flows with conditional logic and branching"
-        },
-        {
-          "name": "Multi-LLM Orchestration",
-          "description": "Route different parts of the prompt chain to the most suitable model (e.g., Claude for reasoning, GPT-4 for creative generation)"
-        },
-        {
-          "name": "Rhyme & Syllable Control",
-          "description": "Enforce rhyme schemes, syllable patterns, mood/style constraints, and reference-based stylistic consistency"
-        },
-        {
-          "name": "Real-time Execution",
-          "description": "Track workflow progress with detailed step-by-step output, identifying exactly where flows break or which provider nails your vibe"
-        }
-      ],
-      "impact": [
-        "Transform tedious 'stare at blank page' into rapid ideation",
-        "Explore 10+ lyrical directions in the time it used to take to write one verse",
-        "Maintain full creative control over structure, style, and storytelling",
-        "Reduce creative iteration cycles through AI-assisted refinement loops"
-      ],
-      "link": "https://blockarized-ai-lab-poc.vercel.app/",
-      "github": "https://github.com/lmnhd/BlockarizedAILab-POC",
-      "image": "/portfolio_img/Lyric_Lab_1.png"
     }
   ]
 }
