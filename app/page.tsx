@@ -17,9 +17,11 @@ export default function HalimedeHomePage() {
   const data: HalimedeData = halimedeData as HalimedeData;
   const { company, services, process, proof } = data;
 
-  // The three featured systems are the same verified evidence the portfolio
-  // uses. Sourced from one file so the two pages can never disagree.
-  const { featuredProjects }: PortfolioData = portfolioData as PortfolioData;
+  // Both project groups use the same evidence-backed records as the portfolio,
+  // so the company page and developer portfolio cannot disagree about the work.
+  const { featuredProjects, dataOperationsProjects, personalInfo }: PortfolioData =
+    portfolioData as PortfolioData;
+  const selectedProjects = [...featuredProjects, ...dataOperationsProjects];
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
@@ -93,7 +95,7 @@ export default function HalimedeHomePage() {
           intro={proof.intro}
         >
           <ul className="space-y-8">
-            {featuredProjects.map((project) => (
+            {selectedProjects.map((project) => (
               <li
                 key={project.slug}
                 className="border-t border-border pt-6 first:border-t-0 first:pt-0"
@@ -126,6 +128,18 @@ export default function HalimedeHomePage() {
               className="text-primary underline-offset-4 hover:underline"
             >
               View the developer portfolio
+            </a>
+            .
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">
+            The web-data work samples are also published on{" "}
+            <a
+              href={personalInfo.upwork}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline-offset-4 hover:underline"
+            >
+              Upwork
             </a>
             .
           </p>
@@ -163,7 +177,7 @@ export default function HalimedeHomePage() {
           id="contact"
           eyebrow="Contact"
           title="Tell us what is slipping through"
-          intro="If you are losing calls, quoting by hand, or tracking work on paper, that is the conversation to have."
+          intro="If you are losing calls, comparing records by hand, or tracking work on paper, that is the conversation to have."
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a

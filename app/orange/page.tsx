@@ -15,18 +15,19 @@ import type { PortfolioData } from "../types";
 export const metadata: Metadata = {
   // absolute: this page stands on its own name, not "... | Halimede AI"
   title: {
-    absolute: "Nathaniel Orange - AI Integration Developer",
+    absolute: "Nathaniel Orange - AI Integration & Data Automation Developer",
   },
   description:
-    "AI Integration Developer building voice agents, operational tools, and vertical business systems with OpenAI Realtime, Twilio, and Next.js.",
+    "AI integration and data automation developer building voice agents, web-data workflows, and operational systems with Python, OpenAI Realtime, Twilio, and Next.js.",
 };
 
 const NAV_LINKS = [
   { href: "#work", label: "Work" },
-  { href: "#capabilities", label: "Capabilities" },
+  { href: "#data-operations", label: "Data" },
+  { href: "#capabilities", label: "Skills" },
   { href: "#experience", label: "Experience" },
   { href: "#about", label: "About" },
-  { href: "/", label: "Halimede AI" },
+  { href: "/", label: "Halimede" },
 ] as const;
 
 export default function PortfolioPage() {
@@ -35,6 +36,7 @@ export default function PortfolioPage() {
     personalInfo,
     about,
     featuredProjects,
+    dataOperationsProjects,
     capabilities,
     experience,
     earlierProjects,
@@ -66,6 +68,37 @@ export default function PortfolioPage() {
                 key={project.slug}
                 project={project}
                 index={index + 1}
+              />
+            ))}
+          </div>
+        </Section>
+
+        <Section
+          id="data-operations"
+          eyebrow="Upwork portfolio"
+          title="Web data, matching, and decision support"
+          intro="Two public work samples show how I collect, normalize, compare, and match records while preserving provenance and routing uncertainty to a person. Both are portfolio demonstrations, with their limits stated plainly."
+        >
+          <div className="mb-10">
+            <a
+              href={personalInfo.upwork}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center rounded-sm border border-[var(--border-strong)] px-4 text-sm font-medium text-foreground transition-colors hover:bg-[var(--surface)]"
+            >
+              View Upwork profile
+              <span aria-hidden="true" className="ml-2">
+                &rarr;
+              </span>
+            </a>
+          </div>
+
+          <div className="space-y-12">
+            {dataOperationsProjects.map((project, index) => (
+              <FeaturedProjectCard
+                key={project.slug}
+                project={project}
+                index={featuredProjects.length + index + 1}
               />
             ))}
           </div>
@@ -105,7 +138,7 @@ export default function PortfolioPage() {
           id="contact"
           eyebrow="Contact"
           title="Let's talk about what you need built"
-          intro="Whether you're hiring for an AI integration role or you run a business losing calls, I'm glad to walk through any of the systems above."
+          intro="Whether you need an AI integration developer, a web-data workflow, or a practical system for work that is slipping through, I'm glad to walk through any of the projects above."
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a

@@ -7,11 +7,11 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL("https://halimede.tech"),
   title: {
-    default: "Halimede AI - Voice agents and operational systems for small business",
+    default: "Halimede AI - Voice agents, data operations, and business systems",
     template: "%s | Halimede AI",
   },
   description:
-    "Halimede AI builds realtime voice agents, AI workflow integrations, and the operational dashboards that make them useful to a working business.",
+    "Halimede AI builds realtime voice agents, web-data workflows, AI integrations, and the operational systems that turn them into useful business tools.",
 };
 
 export default function RootLayout({

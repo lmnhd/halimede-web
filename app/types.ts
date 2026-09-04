@@ -11,6 +11,7 @@ export interface PersonalInfo {
   github: string;
   linkedin: string;
   companyLinkedin: string;
+  upwork: string;
 }
 
 export interface About {
@@ -99,6 +100,7 @@ export interface PortfolioData {
   personalInfo: PersonalInfo;
   about: About;
   featuredProjects: FeaturedProject[];
+  dataOperationsProjects: FeaturedProject[];
   capabilities: CapabilityGroup[];
   experience: Experience[];
   earlierProjects: EarlierProject[];

@@ -1,6 +1,6 @@
 # Project Design Record (PDR) - Halimede Web
 
-**Updated**: 2026-08-21
+**Updated**: 2026-09-04
 **Status**: Two-route site implemented (Halimede home + developer portfolio)
 
 ## 1. Goal
@@ -17,14 +17,14 @@ Both earn attention through hierarchy, typography, and evidence - not motion or 
 ### Why one project, not two
 
 - One deployment, one dependency surface to patch, one design-token system that cannot drift.
-- The three featured systems are read from `app/portfolio-data.json` by **both** pages, so the company site and the portfolio can never contradict each other about the work.
+- The three AI/operations systems and two data-operations work samples are read from `app/portfolio-data.json` by **both** pages, so the company site and the portfolio can never contradict each other about the work.
 - A cross-domain hop from the company site to a portfolio on a different host would undercut the credibility the design is built for.
 
 Shared components live in `src/components/site/`; the company page has its own content model rather than inheriting the resume structure, because selling a service and presenting a career are different jobs.
 
 ## 2. Positioning
 
-> AI Integration Developer building voice agents, operational tools, and vertical business systems.
+> AI Integration and data automation developer building voice agents, web-data workflows, and operational systems.
 
 The first screen answers: what he builds, what problems it solves, what recent work proves it, and how to make contact.
 
@@ -35,8 +35,8 @@ The first screen answers: what he builds, what problems it solves, what recent w
 | # | Section | ID | Purpose |
 |---|---------|-----|---------|
 | 1 | Hero | `#top` | Positioning, value proposition, two actions |
-| 2 | Services | `#services` | Four offerings, buyer-facing promise plus technical detail |
-| 3 | Selected work | `#work` | The three systems, summarised; links to `/orange` for depth |
+| 2 | Services | `#services` | Five offerings, buyer-facing promise plus technical detail |
+| 3 | Selected work | `#work` | Five systems across AI/operations and web data, summarised; links to `/orange` for depth |
 | 4 | How it works | `#process` | Three-step engagement model |
 | 5 | Contact | `#contact` | Email and phone |
 
@@ -46,15 +46,16 @@ The first screen answers: what he builds, what problems it solves, what recent w
 |---|---------|-----|---------|
 | 1 | Hero | `#top` | Name, positioning, value proposition, two primary actions |
 | 2 | Selected Work | `#work` | Three featured case studies - the primary evidence |
-| 3 | Capabilities | `#capabilities` | Four service groups; technologies listed as supporting proof |
-| 4 | Experience | `#experience` | Career history, automation and delivery emphasis |
-| 5 | Earlier Work | `#earlier-work` | Secondary collection of experiments and prototypes |
-| 6 | About + Education | `#about` | Concise narrative; completed credentials only |
-| 7 | Contact | `#contact` | Low-friction invitation for both audiences |
+| 3 | Data Operations | `#data-operations` | Two published Upwork work samples with live demos, evidence, and explicit proof boundaries |
+| 4 | Capabilities | `#capabilities` | Five service groups; technologies listed as supporting proof |
+| 5 | Experience | `#experience` | Career history, automation and delivery emphasis |
+| 6 | Earlier Work | `#earlier-work` | Secondary collection of experiments and prototypes |
+| 7 | About + Education | `#about` | Concise narrative; completed credentials only |
+| 8 | Contact | `#contact` | Low-friction invitation for both audiences |
 
 ### Featured project order
 
-Leisure Life Interactive leads because it is the only verified **production** system of the three - deployed, under active development, and the most complete. USA Pawn and LINDA follow as clearly labeled proofs of concept. Ordering rationale: lead with the strongest verifiable evidence rather than with the most on-trend technology.
+Leisure Life Interactive leads because it is the only verified **production** system of the three AI/operations projects - deployed, under active development, and the most complete. USA Pawn and LINDA follow as clearly labeled proofs of concept. The data-operations section follows as a separate body of work: Government Contract Change Monitor, then Product Recall Match Desk. Both link to public demonstrations and immutable releases while remaining labeled portfolio demonstrations rather than client deployments.
 
 ## 4. Visual Principles
 
@@ -73,10 +74,11 @@ Leisure Life Interactive leads because it is the only verified **production** sy
 
 ## 5. Content Rules
 
-- All copy lives in `app/portfolio-data.json`. Never hardcode content in components.
+- Company copy lives in `app/halimede-data.json`; portfolio copy and external profile links live in `app/portfolio-data.json`. Never hardcode content in components.
 - Every material claim must be traceable to source-repository evidence.
 - `status` is a closed union (`Production` | `Active development` | `Proof of concept` | `Prototype`). A POC is never presented as a paid production deployment.
 - No invented metrics, customer counts, revenue figures, or testimonials.
+- Published Upwork work samples must preserve the boundaries in their release evidence; publication does not turn a portfolio demonstration into a client engagement or production service.
 - Vapi, Retell, and live call transfer are **not** claimed - no evidence exists for them.
 
 ## 6. Tech Stack

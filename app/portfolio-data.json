@@ -2,21 +2,22 @@
   "personalInfo": {
     "name": "Nathaniel Orange",
     "company": "Halimede AI",
-    "title": "AI Integration Developer",
-    "positioning": "AI Integration Developer building voice agents, operational tools, and vertical business systems.",
-    "valueProposition": "I build systems that answer the phone, capture the lead, and give the owner a place to manage what happens next. Recent work centers on OpenAI Realtime voice agents wired into Twilio, paired with the dashboards and data layers that make them useful to a working business.",
+    "title": "AI Integration & Data Automation Developer",
+    "positioning": "AI Integration and data automation developer building voice agents, web-data workflows, and operational systems.",
+    "valueProposition": "I turn messy operational work into usable systems: voice agents that capture and act on customer intent, and web-data pipelines that collect, compare, match, and route records into explainable decisions. The work includes the dashboards, provenance, validation, and human-review boundaries needed to use those systems responsibly.",
     "availability": "Jacksonville, FL - available for full-time roles and client work",
-    "email": "nathaniel@leisurelifeinteractive.net",
+    "email": "orange@halimede.tech",
     "phone": "+1 (904) 252-0927",
     "location": "Jacksonville, FL",
     "github": "https://github.com/lmnhd",
     "linkedin": "https://www.linkedin.com/in/nathaniel-orange-a217a9a/",
-    "companyLinkedin": "https://www.linkedin.com/company/105838753/"
+    "companyLinkedin": "https://www.linkedin.com/company/105838753/",
+    "upwork": "https://www.upwork.com/freelancers/~010d1d69f81d197489"
   },
   "about": {
     "title": "About",
     "paragraphs": [
-      "I build AI systems for businesses that run on phone calls and follow-up. Most of my current work is realtime voice: connecting Twilio Media Streams to the OpenAI Realtime API, giving the model tools it can actually call, and making sure a missed call turns into a record someone can act on.",
+      "I build operational software where communication or messy data would otherwise slow a business down. My current work spans realtime voice systems and bounded web-data workflows: collecting and normalizing records, detecting meaningful changes, matching inconsistent identifiers, and routing uncertain cases for human review.",
       "Before AI work, I spent six years in systems automation at Fidelity National Financial Group, writing automation and workflow tooling against SQL Server and internal line-of-business systems. That background shapes how I approach AI projects: the model is one component, and the operational plumbing around it decides whether the thing is useful.",
       "Earlier still, I built web applications for music artists and small businesses. That creative work is where the interest in generative systems started, and a few experiments from that period are included below."
     ]
@@ -153,7 +154,94 @@
       "imageAlt": "The EmperorLinda agent messaging surface, with a prompt reading \"Welcome, need your phone repaired fast?\" above a combined text and microphone input for starting a typed or spoken conversation."
     }
   ],
+  "dataOperationsProjects": [
+    {
+      "slug": "government-contract-change-monitor",
+      "title": "Government Contract Change Monitor",
+      "businessContext": "Bid and proposal teams reviewing frequently republished procurement notices",
+      "summary": "A Python data pipeline and interactive review workbench that separates material contract-notice changes from repeated update labels, then applies editable qualification rules and exports explainable results.",
+      "challenge": "A source can label a notice as updated even when no buyer-relevant field changed. Bid teams need to suppress that noise without hiding incomplete records that still require investigation.",
+      "role": "Sole developer. Designed the bounded data contract, normalization and comparison pipeline, qualification rules, review interface, test suite, public demo, and evidence package.",
+      "status": "Proof of concept",
+      "statusNote": "Published as an Upwork portfolio demonstration with selected public records and synthetic fixtures. It is not a client engagement, scheduled monitoring service, or claim of complete amendment coverage.",
+      "year": "2026",
+      "built": [
+        "Allowlisted normalization and consecutive-release comparison with source URL, retrieval time, record identifiers, and SHA-256 fingerprints retained",
+        "Separate change classification and contractor qualification stages, including an explicit review-needed outcome when decision evidence is missing",
+        "Interactive workbench for changing qualification rules, inspecting before-and-after fields, downloading JSON/CSV, and running the core test suite"
+      ],
+      "evidence": [
+        "Two selected public-record scenarios reproduce noise suppression and cancellation-with-missing-evidence behavior",
+        "Public demo executes the Python pipeline and its 14 hosted core checks; the complete local and CI suite contains 22 tests",
+        "Versioned source and three-page reviewer PDF are published in the ws-001-v1.0.0 GitHub release"
+      ],
+      "technologies": [
+        "Python",
+        "Flask",
+        "HTML/CSS/JavaScript",
+        "JSON/CSV",
+        "Pytest",
+        "Vercel"
+      ],
+      "channels": [
+        "Web data",
+        "Reviewer workflow",
+        "JSON/CSV exports"
+      ],
+      "liveUrl": "https://contract-monitor-proof-lab.vercel.app/",
+      "repositoryUrl": "https://github.com/lmnhd/web-data-operations/releases/tag/ws-001-v1.0.0"
+    },
+    {
+      "slug": "product-recall-match-desk",
+      "title": "Product Recall Match Desk",
+      "businessContext": "E-commerce, wholesale, and distribution catalog operations",
+      "summary": "A provenance-preserving matching workflow that compares inconsistent catalog fields with selected recorded openFDA enforcement records and separates decisive matches, unsupported candidates, and cases that need human review.",
+      "challenge": "Recall and catalog records can describe the same product with incomplete or conflicting UPC, NDC, strength, lot, and manufacturer evidence. A shared identifier should not override a material contradiction.",
+      "role": "Sole developer. Built the source contract, deterministic matcher, reviewer workbench, exports, benchmark, automated tests, public demo, and release evidence; a separate non-builder validator executed the frozen validation plan.",
+      "status": "Proof of concept",
+      "statusNote": "Published as an Upwork portfolio demonstration using a synthetic catalog and a recorded source fixture. It does not provide current recall status, medical or safety decisions, alerts, or production catalog integration.",
+      "year": "2026",
+      "built": [
+        "Deterministic cross-schema matcher using normalized UPC, NDC, lot, manufacturer, product-token, and strength evidence",
+        "Explainable match, no-match, and review-needed queues with explicit conflict handling, provenance, input fingerprints, and executed JSON/CSV exports",
+        "Bounded reviewer workbench that demonstrates an ambiguous row becoming a decisive match only after supporting evidence is added"
+      ],
+      "evidence": [
+        "Fixture benchmark reproduced all 20 predeclared labels across 20 synthetic catalog rows and 10 selected recorded enforcement records",
+        "A fresh non-builder validation passed the seven frozen checks and recertified the portable release map",
+        "Public demo, source, and three-page reviewer PDF are published in the ws-002-v1.0.0 release"
+      ],
+      "technologies": [
+        "Python",
+        "Flask",
+        "Entity resolution",
+        "openFDA fixture",
+        "JSON/CSV",
+        "Pytest",
+        "Vercel"
+      ],
+      "channels": [
+        "Web data",
+        "Catalog review",
+        "JSON/CSV exports"
+      ],
+      "liveUrl": "https://product-recall-match-desk.vercel.app/",
+      "repositoryUrl": "https://github.com/lmnhd/web-data-operations/releases/tag/ws-002-v1.0.0"
+    }
+  ],
   "capabilities": [
+    {
+      "name": "Web data and decision workflows",
+      "description": "Bounded collection, normalization, change detection, record matching, and explainable review queues that retain source provenance and make uncertainty visible.",
+      "technologies": [
+        "Python",
+        "Web scraping",
+        "Data normalization",
+        "Entity resolution",
+        "JSON/CSV",
+        "Pytest"
+      ]
+    },
     {
       "name": "Realtime voice and conversational systems",
       "description": "Phone and browser agents that hold a live conversation, handle interruption cleanly, and call tools mid-call to check real state or book something.",
@@ -209,13 +297,15 @@
       "title": "Founder & Lead Developer",
       "company": "Halimede AI",
       "period": "2024 - Present",
-      "description": "Build AI integration systems for small and mid-sized businesses, focused on realtime voice agents and the operational tooling around them. Recent engagements include the USA Pawn and LINDA voice systems described above, both built end to end from the Twilio and OpenAI Realtime layer through to the owner dashboard.",
+      "description": "Build AI integration and data-automation systems for small and mid-sized businesses. Current work includes realtime voice agents and owner dashboards, plus public web-data portfolio systems for change detection, qualification, record matching, provenance, and human review.",
       "technologies": [
         "OpenAI Realtime API",
         "Twilio",
         "Next.js",
         "TypeScript",
-        "AWS"
+        "AWS",
+        "Python",
+        "Web data pipelines"
       ]
     },
     {

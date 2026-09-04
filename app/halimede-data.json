@@ -1,14 +1,19 @@
 {
   "company": {
     "name": "Halimede AI",
-    "tagline": "Voice agents and operational systems for small business",
-    "positioning": "We build AI systems that answer the phone, capture the lead, and give you somewhere to manage what happens next.",
-    "valueProposition": "Most small businesses lose work to calls nobody picked up. We build realtime voice agents that hold a real conversation, book the appointment, and write it to a system your staff can actually use - then we build that system too.",
-    "email": "nathaniel@leisurelifeinteractive.net",
+    "tagline": "Voice agents, data operations, and business systems",
+    "positioning": "We build AI and data systems that turn missed conversations and messy records into work your team can act on.",
+    "valueProposition": "Halimede builds realtime voice agents, operational dashboards, and web-data workflows. Whether the input is a customer call or a difficult set of public records, the goal is the same: capture what matters, make the reasoning visible, and give a person a clear next action.",
+    "email": "orange@halimede.tech",
     "phone": "+1 (904) 252-0927",
     "location": "Jacksonville, FL"
   },
   "services": [
+    {
+      "name": "Web data and research automation",
+      "description": "Collection, cleaning, comparison, and matching workflows that turn difficult public data into reviewable records and useful exports.",
+      "detail": "Built in Python with bounded source contracts, provenance, deterministic rules, automated tests, and explicit human-review queues for uncertain results."
+    },
     {
       "name": "AI phone agents",
       "description": "A voice agent on your business line that answers every call, holds a natural back-and-forth, handles interruptions, and books the visit while the customer is still on the phone.",
@@ -45,7 +50,7 @@
     }
   ],
   "proof": {
-    "intro": "Three systems built end to end. Each is documented in detail, with what is deployed and what is a demonstration stated plainly.",
+    "intro": "Five systems built end to end across voice AI, business operations, and web data. Each is documented with what is deployed and what remains a demonstration stated plainly.",
     "note": "Full technical case studies, including verified implementation details for each system, are on the developer portfolio."
   }
 }

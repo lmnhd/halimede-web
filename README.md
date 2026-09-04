@@ -7,7 +7,7 @@ The `halimede.tech` site. One Next.js project, one Vercel deployment, two routes
 | `/` | **Halimede AI** company home - services, proof, process, contact | Small-business buyers |
 | `/orange` | **Nathaniel Orange** developer portfolio - case studies, capabilities, experience | Hiring managers |
 
-Both routes share one layout, one design-token system, and one component library. The three featured systems are read from `app/portfolio-data.json` by **both** pages, so the company site and the portfolio can never disagree about the work.
+Both routes share one layout, one design-token system, and one component library. The three AI/operations case studies and two Upwork data-operations work samples are read from `app/portfolio-data.json` by **both** pages, so the company site and the portfolio can never disagree about the work.
 
 The visual direction is deliberately restrained - no animated backgrounds, gradients, or glow. Credibility comes from evidence and hierarchy. See `PDR.md`.
 
@@ -42,7 +42,7 @@ src/components/
 
 Company copy lives in `app/halimede-data.json`; portfolio copy in `app/portfolio-data.json`. Do not hardcode copy into components. If you add a field, update the matching types file in the same change.
 
-Project claims must be traceable to the source repository being described. `status` accepts only `Production`, `Active development`, `Proof of concept`, or `Prototype` - do not present a proof of concept as a shipped client system.
+Project claims must be traceable to the source repository being described. `featuredProjects` contains the AI/operations case studies; `dataOperationsProjects` contains the separately presented Upwork work samples. `personalInfo.upwork` is the canonical Upwork profile link. `status` accepts only `Production`, `Active development`, `Proof of concept`, or `Prototype` - do not present a proof of concept as a shipped client system.
 
 ## Project Images
 

@@ -68,6 +68,14 @@ export default function Hero({ personalInfo }: HeroProps) {
                 GitHub
               </a>
               <a
+                href={personalInfo.upwork}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--muted-foreground)] transition-colors hover:text-primary"
+              >
+                Upwork
+              </a>
+              <a
                 href={`mailto:${personalInfo.email}`}
                 className="break-all text-[var(--muted-foreground)] transition-colors hover:text-primary"
               >
