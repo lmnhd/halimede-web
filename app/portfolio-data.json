@@ -421,6 +421,18 @@
   ],
   "education": [
     {
+      "school": "University of Phoenix",
+      "period": "2026",
+      "degree": "Bachelor of Science in Information Technology",
+      "status": "Expected conferral"
+    },
+    {
+      "school": "University of Phoenix",
+      "period": "2026",
+      "degree": "Associate of Science in Information Technology",
+      "status": "Completed"
+    },
+    {
       "school": "American Public University",
       "period": "2015 - 2016",
       "degree": "Certificate in Website Development"

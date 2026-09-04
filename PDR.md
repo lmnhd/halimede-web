@@ -50,7 +50,7 @@ The first screen answers: what he builds, what problems it solves, what recent w
 | 4 | Capabilities | `#capabilities` | Five service groups; technologies listed as supporting proof |
 | 5 | Experience | `#experience` | Career history, automation and delivery emphasis |
 | 6 | Earlier Work | `#earlier-work` | Secondary collection of experiments and prototypes |
-| 7 | About + Education | `#about` | Concise narrative; completed credentials only |
+| 7 | About + Education | `#about` | Concise narrative; degrees first, with pending conferral labeled explicitly |
 | 8 | Contact | `#contact` | Low-friction invitation for both audiences |
 
 ### Featured project order
