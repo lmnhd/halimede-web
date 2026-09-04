@@ -58,8 +58,8 @@ export default function PortfolioPage() {
         <Section
           id="work"
           eyebrow="Selected work"
-          title="Three systems, built end to end"
-          intro="Each is described by what exists in the source repository. Status is stated plainly: a proof of concept is labeled as one."
+          title="Selected systems and case studies"
+          intro="A selection of work described by what exists in the source repository. Status is stated plainly: a proof of concept is labeled as one."
           tinted
         >
           <div className="space-y-12">

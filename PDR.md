@@ -45,7 +45,7 @@ The first screen answers: what he builds, what problems it solves, what recent w
 | # | Section | ID | Purpose |
 |---|---------|-----|---------|
 | 1 | Hero | `#top` | Name, positioning, value proposition, two primary actions |
-| 2 | Selected Work | `#work` | Three featured case studies - the primary evidence |
+| 2 | Selected Work | `#work` | A curated set of featured case studies - primary evidence, not a complete inventory |
 | 3 | Data Operations | `#data-operations` | Two published Upwork work samples with live demos, evidence, and explicit proof boundaries |
 | 4 | Capabilities | `#capabilities` | Five service groups; technologies listed as supporting proof |
 | 5 | Experience | `#experience` | Career history, automation and delivery emphasis |
