@@ -22,6 +22,53 @@
       "Earlier still, I built web applications for music artists and small businesses. That creative work is where the interest in generative systems started, and a few experiments from that period are included below."
     ]
   },
+  "appProjects": [
+    {
+      "slug": "auralvessa",
+      "title": "Auralvessa",
+      "businessContext": "Halimede's own app, coming soon to iPhone and Android",
+      "summary": "A world of sound for your phone. Auralvessa blends paired tones, slowly changing harmonies and imagined places into Scapes that listeners can shape themselves or let the app create for them.",
+      "challenge": "Layered sound has to keep playing without a break while the screen is locked and while the listener changes it, on both iPhone and Android. Underneath, the app must be deep enough to compose with, yet simple enough to start with one tap.",
+      "role": "Founder and lead developer. Responsible for the product design, the React interface, the native sound engine, and the iPhone and Android apps.",
+      "status": "Active development",
+      "statusNote": "Not yet released. Coming soon to iPhone and Android.",
+      "year": "2026 - Present",
+      "built": [
+        "Surprise me, which creates a new Scape in one tap, with four directions to choose from",
+        "Five sound layers, each with its own controls, mixed on one screen",
+        "Compose, where harmonies are arranged around a ring and shaped step by step",
+        "A C++ sound engine that runs natively on both phones, with one React interface on top",
+        "Saved Scapes that stay on the device and can be carried to another in a file"
+      ],
+      "evidence": [
+        "C++17 sound engine under native/audio-core, with its own test suite",
+        "Native playback bridges in Swift (AVAudioEngine) and Java (Oboe), with background playback set up on both platforms",
+        "Hundreds of unit and browser test files covering sound, timing and interface",
+        "Automated iOS builds delivered to TestFlight through Codemagic"
+      ],
+      "technologies": [
+        "TypeScript",
+        "React",
+        "C++17",
+        "Capacitor",
+        "Swift",
+        "Java",
+        "Web Audio API",
+        "Tone.js",
+        "Vite",
+        "Vitest",
+        "Playwright"
+      ],
+      "channels": [
+        "iPhone",
+        "Android"
+      ],
+      "liveUrl": "https://www.auralvessa.app",
+      "liveUrlLabel": "Visit Auralvessa",
+      "image": "/portfolio_img/auralvessa.webp",
+      "imageAlt": "Three Auralvessa screens side by side: a Scape ready to play, the mix of sound layers, and the Compose ring."
+    }
+  ],
   "featuredProjects": [
     {
       "slug": "leisure-life-interactive",

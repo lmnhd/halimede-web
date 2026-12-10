@@ -75,6 +75,8 @@ export interface FeaturedProject {
   technologies: string[];
   channels?: string[];
   liveUrl?: string;
+  /** Button text for `liveUrl` when it is not a demo. */
+  liveUrlLabel?: string;
   liveUrlNote?: string;
   repositoryUrl?: string;
   image?: string;
@@ -99,6 +101,8 @@ export interface EarlierProject {
 export interface PortfolioData {
   personalInfo: PersonalInfo;
   about: About;
+  /** Halimede's own apps. Shown on /orange only; /systems is for earlier work. */
+  appProjects: FeaturedProject[];
   featuredProjects: FeaturedProject[];
   dataOperationsProjects: FeaturedProject[];
   capabilities: CapabilityGroup[];

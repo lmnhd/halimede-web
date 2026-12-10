@@ -138,7 +138,7 @@ export default function FeaturedProjectCard({
               rel="noopener noreferrer"
               className="inline-flex h-10 items-center rounded-sm border border-[var(--border-strong)] px-4 font-medium text-foreground transition-colors hover:bg-[var(--surface)]"
             >
-              View live demo
+              {project.liveUrlLabel ?? "View live demo"}
               <span aria-hidden="true" className="ml-2">
                 &rarr;
               </span>

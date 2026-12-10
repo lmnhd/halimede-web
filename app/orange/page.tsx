@@ -48,6 +48,7 @@ export default function PortfolioPage() {
   const {
     personalInfo,
     about,
+    appProjects,
     featuredProjects,
     dataOperationsProjects,
     capabilities,
@@ -55,6 +56,7 @@ export default function PortfolioPage() {
     earlierProjects,
     education,
   } = data;
+  const selectedProjects = [...appProjects, ...featuredProjects];
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
@@ -76,7 +78,7 @@ export default function PortfolioPage() {
           tinted
         >
           <div className="space-y-12">
-            {featuredProjects.map((project, index) => (
+            {selectedProjects.map((project, index) => (
               <FeaturedProjectCard
                 key={project.slug}
                 project={project}
@@ -111,7 +113,7 @@ export default function PortfolioPage() {
               <FeaturedProjectCard
                 key={project.slug}
                 project={project}
-                index={featuredProjects.length + index + 1}
+                index={selectedProjects.length + index + 1}
               />
             ))}
           </div>
