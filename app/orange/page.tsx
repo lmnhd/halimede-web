@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import SiteNav from "@/components/site/SiteNav";
+import LegalLine from "@/components/site/LegalLine";
 import Hero from "@/components/portfolio/Hero";
 import Section from "@/components/portfolio/Section";
 import FeaturedProjectCard from "@/components/portfolio/FeaturedProjectCard";
@@ -13,7 +14,7 @@ import portfolioData from "../portfolio-data.json";
 import type { PortfolioData } from "../types";
 
 export const metadata: Metadata = {
-  // absolute: this page stands on its own name, not "... | Halimede AI"
+  // absolute: this page stands on its own name, not "... | Halimede"
   title: {
     absolute: "Nathaniel Orange - AI Integration & Data Automation Developer",
   },
@@ -21,6 +22,15 @@ export const metadata: Metadata = {
     "AI integration and data automation developer building voice agents, web-data workflows, and operational systems with Python, OpenAI Realtime, Twilio, and Next.js.",
   alternates: {
     canonical: "/orange",
+  },
+  openGraph: {
+    type: "profile",
+    siteName: "Halimede",
+    url: "/orange",
+    title: "Nathaniel Orange - AI Integration & Data Automation Developer",
+    description:
+      "Voice agents, web-data workflows, and operational systems.",
+    images: ["/opengraph-image.png"],
   },
 };
 
@@ -162,10 +172,7 @@ export default function PortfolioPage() {
 
       <footer className="border-t border-border bg-background">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <p className="text-sm text-[var(--muted-foreground)]">
-            &copy; {new Date().getFullYear()} {personalInfo.name} &middot;{" "}
-            {personalInfo.location}
-          </p>
+          <LegalLine />
 
           <div className="flex items-center gap-5 text-sm">
             <a

@@ -1,7 +1,7 @@
 {
   "personalInfo": {
     "name": "Nathaniel Orange",
-    "company": "Halimede AI",
+    "company": "Halimede",
     "title": "AI Integration & Data Automation Developer",
     "positioning": "AI Integration and data automation developer building voice agents, web-data workflows, and operational systems.",
     "valueProposition": "I turn messy operational work into usable systems: voice agents that capture and act on customer intent, and web-data pipelines that collect, compare, match, and route records into explainable decisions. The work includes the dashboards, provenance, validation, and human-review boundaries needed to use those systems responsibly.",
@@ -295,7 +295,7 @@
   "experience": [
     {
       "title": "Founder & Lead Developer",
-      "company": "Halimede AI",
+      "company": "Halimede",
       "period": "2024 - Present",
       "description": "Build AI integration and data-automation systems for small and mid-sized businesses. Current work includes realtime voice agents and owner dashboards, plus public web-data portfolio systems for change detection, qualification, record matching, provenance, and human review.",
       "technologies": [
@@ -310,7 +310,7 @@
     },
     {
       "title": "Full Stack Developer",
-      "company": "Leisure Life Vacations LLC",
+      "company": "Leisure Life Vacations",
       "period": "Aug 2022 - Present",
       "description": "Sole developer of the Leisure Life Interactive platform. Built the group campaign system, the assisted booking workflow with operator oversight, the realtime voice layer, and the automated deal refresh pipeline. Responsible for the application architecture and the AWS and Vercel infrastructure.",
       "technologies": [
@@ -336,7 +336,7 @@
     },
     {
       "title": "Lead Developer",
-      "company": "Halimede Technology LLC",
+      "company": "Halimede Technology",
       "period": "2012 - 2014",
       "description": "Lead developer on several web applications including MixTape Machine and Meter Masters. Built full-stack solutions with ASP.NET MVC and SQL Server, and a Gear SMS app for the Samsung Gear 2 smartwatch using the Tizen SDK.",
       "technologies": [

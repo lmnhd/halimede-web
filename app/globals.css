@@ -33,6 +33,12 @@
   --input: #e3e3e0;
   --ring: #1a4fd6;
 
+  /* Auralvessa, the app's own colours. */
+  --aural-background: #071219;
+  --aural-foreground: #e8f3f3;
+  --aural-aqua: #79f4ec;
+  --aural-lavender: #bd9aef;
+
   /* Modest radii. No pill shapes on surfaces. */
   --radius: 0.25rem;
 }

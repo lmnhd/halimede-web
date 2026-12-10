@@ -1,12 +1,24 @@
 {
   "company": {
-    "name": "Halimede AI",
+    "name": "Halimede",
+    "legalLine": "© 2026 HALIMEDE LLC · Jacksonville, Florida",
+    "url": "https://halimede.tech",
+    "description": "Halimede is a small, independent studio in Jacksonville, Florida. Meet our new app, Auralvessa: your own world of sound, coming soon to iPhone and Android.",
     "tagline": "Voice agents, data operations, and business systems",
     "positioning": "We build AI and data systems that turn missed conversations and messy records into work your team can act on.",
     "valueProposition": "Halimede builds realtime voice agents, operational dashboards, and web-data workflows. Whether the input is a customer call or a difficult set of public records, the goal is the same: capture what matters, make the reasoning visible, and give a person a clear next action.",
     "email": "orange@halimede.tech",
     "phone": "+1 (904) 252-0927",
     "location": "Jacksonville, FL"
+  },
+  "auralvessa": {
+    "name": "Auralvessa",
+    "eyebrow": "Our new app",
+    "headline": "Your own world of sound.",
+    "description": "Paired tones, slowly changing harmonies and imagined places, blended into Scapes you can shape yourself or let the app create for you.",
+    "availability": "Coming soon to iPhone and Android",
+    "actionLabel": "Visit Auralvessa",
+    "url": "https://www.auralvessa.app"
   },
   "services": [
     {

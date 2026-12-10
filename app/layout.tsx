@@ -1,17 +1,32 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import halimedeData from "./halimede-data.json";
+import type { HalimedeData } from "./halimede-types";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const { company }: HalimedeData = halimedeData as HalimedeData;
+
+const title = `${company.name} - The studio behind Auralvessa`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://halimede.tech"),
   title: {
-    default: "Halimede AI - Voice agents, data operations, and business systems",
-    template: "%s | Halimede AI",
+    default: title,
+    template: `%s | ${company.name}`,
   },
-  description:
-    "Halimede AI builds realtime voice agents, web-data workflows, AI integrations, and the operational systems that turn them into useful business tools.",
+  description: company.description,
+  openGraph: {
+    type: "website",
+    siteName: company.name,
+    url: "/",
+    title,
+    description: company.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+  },
 };
 
 export default function RootLayout({

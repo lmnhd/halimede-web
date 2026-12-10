@@ -1,6 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
 import SiteNav from "@/components/site/SiteNav";
+import LegalLine from "@/components/site/LegalLine";
+import AuralvessaFeature from "@/components/site/AuralvessaFeature";
+import OrganizationJsonLd from "@/components/site/OrganizationJsonLd";
 import Section from "@/components/portfolio/Section";
 import halimedeData from "./halimede-data.json";
 import portfolioData from "./portfolio-data.json";
@@ -14,6 +17,7 @@ export const metadata: Metadata = {
 };
 
 const NAV_LINKS = [
+  { href: "#auralvessa", label: "Auralvessa" },
   { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
   { href: "#process", label: "How it works" },
@@ -22,7 +26,7 @@ const NAV_LINKS = [
 
 export default function HalimedeHomePage() {
   const data: HalimedeData = halimedeData as HalimedeData;
-  const { company, services, process, proof } = data;
+  const { company, auralvessa, services, process, proof } = data;
 
   // Both project groups use the same evidence-backed records as the portfolio,
   // so the company page and developer portfolio cannot disagree about the work.
@@ -32,6 +36,7 @@ export default function HalimedeHomePage() {
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
+      <OrganizationJsonLd company={company} />
       <SiteNav
         brand={company.name}
         brandHref="#top"
@@ -40,8 +45,10 @@ export default function HalimedeHomePage() {
       />
 
       <main>
+        <AuralvessaFeature app={auralvessa} />
+
         <header className="border-b border-border bg-background">
-          <div className="mx-auto w-full max-w-5xl px-5 pb-14 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:px-10">
+          <div className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-16 lg:px-10">
             <div className="max-w-2xl">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                 {company.name}
@@ -205,10 +212,7 @@ export default function HalimedeHomePage() {
 
       <footer className="border-t border-border bg-background">
         <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <p className="text-sm text-[var(--muted-foreground)]">
-            &copy; {new Date().getFullYear()} {company.name} &middot;{" "}
-            {company.location}
-          </p>
+          <LegalLine />
           <a
             href="/orange"
             className="text-sm text-[var(--muted-foreground)] underline-offset-4 transition-colors hover:text-primary hover:underline"
