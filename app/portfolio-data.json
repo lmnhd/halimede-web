@@ -310,7 +310,7 @@
     },
     {
       "title": "Full Stack Developer",
-      "company": "Leisure Life Vacations",
+      "company": "Leisure Life Vacations LLC",
       "period": "Aug 2022 - Present",
       "description": "Sole developer of the Leisure Life Interactive platform. Built the group campaign system, the assisted booking workflow with operator oversight, the realtime voice layer, and the automated deal refresh pipeline. Responsible for the application architecture and the AWS and Vercel infrastructure.",
       "technologies": [
@@ -336,7 +336,7 @@
     },
     {
       "title": "Lead Developer",
-      "company": "Halimede Technology",
+      "company": "Halimede Technology LLC",
       "period": "2012 - 2014",
       "description": "Lead developer on several web applications including MixTape Machine and Meter Masters. Built full-stack solutions with ASP.NET MVC and SQL Server, and a Gear SMS app for the Samsung Gear 2 smartwatch using the Tizen SDK.",
       "technologies": [
