@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   },
   description:
     "AI integration and data automation developer building voice agents, web-data workflows, and operational systems with Python, OpenAI Realtime, Twilio, and Next.js.",
+  alternates: {
+    canonical: "/orange",
+  },
 };
 
 const NAV_LINKS = [

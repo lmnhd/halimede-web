@@ -1,10 +1,17 @@
 import React from "react";
+import type { Metadata } from "next";
 import SiteNav from "@/components/site/SiteNav";
 import Section from "@/components/portfolio/Section";
 import halimedeData from "./halimede-data.json";
 import portfolioData from "./portfolio-data.json";
 import type { HalimedeData } from "./halimede-types";
 import type { PortfolioData } from "./types";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 const NAV_LINKS = [
   { href: "#services", label: "Services" },
