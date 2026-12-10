@@ -1,6 +1,6 @@
 export interface CompanyInfo {
   name: string;
-  /** Legal line shown in every footer. The only place "LLC" may appear. */
+  /** Legal line shown in every footer. The only place our own name carries "LLC". */
   legalLine: string;
   url: string;
   /** Default meta description and social preview text. */
