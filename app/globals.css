@@ -33,10 +33,21 @@
   --input: #e3e3e0;
   --ring: #1a4fd6;
 
+  /* Halimede, taken from the logo file. */
+  --space: #071b39;
+  --space-deep: #030d1f;
+  --starlight: #eef3fb;
+  --starlight-muted: #a9bad6;
+  --star: #ff6001;
+  --star-hover: #ff7d2e;
+
   /* Auralvessa, the app's own colours. */
   --aural-background: #071219;
   --aural-foreground: #e8f3f3;
   --aural-aqua: #79f4ec;
+  --aural-muted: #a5bfc3;
+  --aural-indigo: #8f9cf5;
+  --aural-gold: #f2c36b;
   --aural-lavender: #bd9aef;
 
   /* Modest radii. No pill shapes on surfaces. */

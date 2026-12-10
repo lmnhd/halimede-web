@@ -18,7 +18,37 @@
     "description": "Paired tones, slowly changing harmonies and imagined places, blended into Scapes you can shape yourself or let the app create for you.",
     "availability": "Coming soon to iPhone and Android",
     "actionLabel": "Visit Auralvessa",
-    "url": "https://www.auralvessa.app"
+    "url": "https://www.auralvessa.app",
+    "moments": {
+      "surprise": {
+        "title": "Surprise me",
+        "description": "A new Scape in one tap."
+      },
+      "directions": {
+        "title": "Four directions",
+        "items": [
+          "Sleep Drift",
+          "Deep Reverie",
+          "Open Calm",
+          "Clear Focus"
+        ]
+      },
+      "layers": {
+        "title": "Five layers",
+        "description": "Each yours to mix.",
+        "items": [
+          "The tone",
+          "A sound bed",
+          "A second sound bed",
+          "Atmosphere",
+          "Small accents"
+        ]
+      },
+      "compose": {
+        "title": "Compose",
+        "description": "Open it up and build your own."
+      }
+    }
   },
   "services": [
     {
@@ -64,5 +94,9 @@
   "proof": {
     "intro": "Five systems built end to end across voice AI, business operations, and web data. Each is documented with what is deployed and what remains a demonstration stated plainly.",
     "note": "Full technical case studies, including verified implementation details for each system, are on the developer portfolio."
+  },
+  "home": {
+    "headline": "We make apps worth getting lost in.",
+    "actionLabel": "Meet Auralvessa"
   }
 }

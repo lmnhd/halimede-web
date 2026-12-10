@@ -1,0 +1,492 @@
+.world {
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --serif: Georgia, "Times New Roman", serif;
+  position: relative;
+  overflow: clip;
+  scroll-margin-top: 0;
+  background: linear-gradient(
+    var(--space-deep) 0,
+    var(--aural-background) 45vh
+  );
+  color: var(--aural-foreground);
+}
+
+/* ---------- Arrival ---------- */
+.arrival {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+}
+
+.art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 88%;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent),
+    linear-gradient(90deg, transparent, #000 45%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(transparent, #000 22%, #000 70%, transparent),
+    linear-gradient(90deg, transparent, #000 45%);
+  mask-composite: intersect;
+}
+
+.art img {
+  object-fit: cover;
+  object-position: 100% 20%;
+}
+
+.ribbons {
+  position: absolute;
+  inset: auto 0 -5rem;
+  height: 22rem;
+  overflow: clip;
+}
+
+.ribbonOne,
+.ribbonTwo {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+
+.ribbonOne {
+  width: calc(100% + 1600px);
+  background: url("/auralvessa/ribbon-1.svg") 0 50% / 1600px 320px repeat-x;
+}
+
+.ribbonTwo {
+  width: calc(100% + 1800px);
+  background: url("/auralvessa/ribbon-2.svg") 0 50% / 1800px 320px repeat-x;
+  opacity: 0.7;
+}
+
+.arrivalCopy {
+  position: relative;
+  max-width: 44rem;
+  padding: 6rem var(--gutter) 9rem;
+}
+
+.logo {
+  width: clamp(12rem, 20vw, 17rem);
+  height: auto;
+}
+
+.headline {
+  margin-top: 2rem;
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 5.4vw, 5rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lede {
+  margin-top: 1.5rem;
+  max-width: 32rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 2.25rem;
+}
+
+.visit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  padding: 0 1.9rem;
+  border-radius: 999px;
+  background: var(--aural-aqua);
+  color: var(--aural-background);
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.visit:hover {
+  background: var(--aural-foreground);
+}
+
+/* ---------- Moments ---------- */
+.world h3 {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.moment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 7rem);
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
+}
+
+.momentCopy > p {
+  margin-top: 1.25rem;
+  max-width: 24rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--aural-muted);
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.ripples {
+  position: absolute;
+  width: min(128%, 56rem);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 98%);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent 98%);
+}
+
+.ripples img {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Phone ---------- */
+.phone {
+  position: relative;
+  width: clamp(15.5rem, 24vw, 20.5rem);
+  padding: 0.55rem;
+  border-radius: 3.1rem;
+  background: linear-gradient(150deg, #56676d, #10191d 22%, #0a1216 78%, #3d4c51);
+  box-shadow: 0 3rem 6rem -1rem rgb(0 0 0 / 0.75);
+}
+
+.phone::after {
+  content: "";
+  position: absolute;
+  top: 1.2rem;
+  left: 50%;
+  width: 27%;
+  height: 1.4rem;
+  border-radius: 1rem;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.phoneScreen {
+  overflow: hidden;
+  border-radius: 2.6rem;
+  background: var(--aural-background);
+}
+
+.phoneScreen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.inset {
+  padding-top: 2.5rem;
+}
+
+/* ---------- Four directions ---------- */
+.directions {
+  padding: clamp(3rem, 7vw, 6rem) 0;
+}
+
+.directions h3 {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.directions ul {
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+}
+
+.directions li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(6rem, 10vw, 9rem);
+  overflow: clip;
+}
+
+.directions span {
+  position: relative;
+  width: 100%;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
+}
+
+.wave {
+  position: absolute;
+  inset: 0 -1600px 0 0;
+  background: 0 50% / 1600px 140px repeat-x;
+}
+
+/* Keep the waves clear of the names. */
+.directions li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.directions li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--aural-background) 26%,
+    transparent 48%
+  );
+}
+
+.directions span {
+  z-index: 1;
+}
+
+.waveSleep {
+  background-image: url("/auralvessa/wave-sleep.svg");
+}
+
+.waveReverie {
+  background-image: url("/auralvessa/wave-reverie.svg");
+}
+
+.waveCalm {
+  background-image: url("/auralvessa/wave-calm.svg");
+}
+
+.waveFocus {
+  background-image: url("/auralvessa/wave-focus.svg");
+}
+
+/* ---------- Five layers ---------- */
+.strata {
+  margin-top: 2.5rem;
+  max-width: 34rem;
+}
+
+.strata li {
+  --tone: var(--aural-aqua);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.7rem 0;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+}
+
+.strata li::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--tone) var(--level), rgb(255 255 255 / 0.12) 0);
+}
+
+.strata li:nth-child(1) {
+  --tone: var(--aural-indigo);
+  --level: 42%;
+}
+
+.strata li:nth-child(2) {
+  --level: 80%;
+}
+
+.strata li:nth-child(3) {
+  --tone: var(--aural-lavender);
+  --level: 60%;
+}
+
+.strata li:nth-child(4) {
+  --level: 34%;
+}
+
+.strata li:nth-child(5) {
+  --tone: var(--aural-gold);
+  --level: 20%;
+}
+
+/* ---------- Compose ---------- */
+.compose .stage {
+  justify-content: flex-end;
+}
+
+.ring {
+  position: absolute;
+  width: 33rem;
+  aspect-ratio: 1;
+  right: clamp(11rem, 16vw, 15rem);
+  top: 50%;
+  transform: translateY(-50%);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 98%);
+  mask-image: radial-gradient(closest-side, #000 86%, transparent 98%);
+}
+
+@media (max-width: 1100px) {
+  .ring {
+    display: none;
+  }
+}
+
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  .arrival {
+    display: block;
+    padding-top: 62vw;
+  }
+
+  .art {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 118vw;
+    -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 55%, transparent);
+    mask-image: linear-gradient(transparent, #000 20%, #000 55%, transparent);
+  }
+
+  .art img {
+    object-position: 92% 0;
+  }
+
+  .arrivalCopy {
+    padding-top: 14vw;
+    padding-bottom: 13rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .moment {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .compose .stage {
+    justify-content: center;
+  }
+
+  .layers .stage {
+    order: 1;
+  }
+
+  .directions li {
+    align-items: flex-end;
+    min-height: 8.5rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .wave {
+    background-position: 0 0;
+    background-size: 1000px 88px;
+    right: -1000px;
+  }
+
+  .directions li::after {
+    content: none;
+  }
+}
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ribbonOne {
+    animation: flowOne 60s linear infinite;
+  }
+
+  .ribbonTwo {
+    animation: flowTwo 85s linear infinite reverse;
+  }
+
+  .wave {
+    animation: flowOne 70s linear infinite;
+  }
+
+  .waveReverie {
+    animation-duration: 60s;
+  }
+
+  .waveCalm {
+    animation-duration: 50s;
+  }
+
+  .waveFocus {
+    animation-duration: 42s;
+  }
+
+  .ripples img {
+    animation: turn 240s linear infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .art img {
+      animation: artDrift linear both;
+      animation-timeline: view();
+    }
+
+    .phone {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  .wave {
+    animation-name: flowSmall;
+  }
+}
+
+@keyframes flowOne {
+  to {
+    transform: translateX(-1600px);
+  }
+}
+
+@keyframes flowTwo {
+  to {
+    transform: translateX(-1800px);
+  }
+}
+
+@keyframes flowSmall {
+  to {
+    transform: translateX(-1000px);
+  }
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes artDrift {
+  from {
+    transform: translateY(-3%) scale(1.06);
+  }
+  to {
+    transform: translateY(3%) scale(1.06);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(5rem);
+  }
+}

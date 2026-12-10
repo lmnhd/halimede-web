@@ -1,8 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
-import SiteNav from "@/components/site/SiteNav";
+import { Hanken_Grotesk, Libre_Caslon_Display } from "next/font/google";
+import HomeNav from "@/components/home/HomeNav";
+import HomeHero from "@/components/home/HomeHero";
+import AuralvessaWorld from "@/components/home/AuralvessaWorld";
+import homeStyles from "@/components/home/home.module.css";
 import LegalLine from "@/components/site/LegalLine";
-import AuralvessaFeature from "@/components/site/AuralvessaFeature";
 import OrganizationJsonLd from "@/components/site/OrganizationJsonLd";
 import Section from "@/components/portfolio/Section";
 import halimedeData from "./halimede-data.json";
@@ -16,17 +19,25 @@ export const metadata: Metadata = {
   },
 };
 
+const displayFont = Libre_Caslon_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+});
+
+const sansFont = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
+
 const NAV_LINKS = [
   { href: "#auralvessa", label: "Auralvessa" },
-  { href: "#services", label: "Services" },
-  { href: "#work", label: "Work" },
-  { href: "#process", label: "How it works" },
-  { href: "/orange", label: "Portfolio" },
+  { href: "#contact", label: "Contact" },
 ] as const;
 
 export default function HalimedeHomePage() {
   const data: HalimedeData = halimedeData as HalimedeData;
-  const { company, auralvessa, services, process, proof } = data;
+  const { company, home, auralvessa, services, process, proof } = data;
 
   // Both project groups use the same evidence-backed records as the portfolio,
   // so the company page and developer portfolio cannot disagree about the work.
@@ -37,16 +48,17 @@ export default function HalimedeHomePage() {
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       <OrganizationJsonLd company={company} />
-      <SiteNav
-        brand={company.name}
-        brandHref="#top"
-        links={NAV_LINKS}
-        action={{ href: `mailto:${company.email}`, label: "Contact" }}
-      />
-
       <main>
-        <AuralvessaFeature app={auralvessa} />
+        <div
+          className={`${homeStyles.page} ${displayFont.variable} ${sansFont.variable}`}
+        >
+          <HomeNav brand={company.name} links={NAV_LINKS} />
+          <HomeHero {...home} />
+          <AuralvessaWorld app={auralvessa} />
+        </div>
 
+        {/* Everything below is the old home page. It moves to /systems once the
+            new opening screen and Auralvessa section are approved. */}
         <header className="border-b border-border bg-background">
           <div className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8 sm:py-16 lg:px-10">
             <div className="max-w-2xl">
@@ -54,9 +66,9 @@ export default function HalimedeHomePage() {
                 {company.name}
               </p>
 
-              <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+              <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 {company.positioning}
-              </h1>
+              </h2>
 
               <p className="mt-5 text-[0.9375rem] leading-relaxed text-[var(--muted-foreground)]">
                 {company.valueProposition}

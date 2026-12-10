@@ -22,6 +22,21 @@ export interface AppFeature {
   availability: string;
   actionLabel: string;
   url: string;
+  moments: AppMoments;
+}
+
+/** The four feature moments in the Auralvessa section. */
+export interface AppMoments {
+  surprise: { title: string; description: string };
+  directions: { title: string; items: string[] };
+  layers: { title: string; description: string; items: string[] };
+  compose: { title: string; description: string };
+}
+
+/** Opening screen of the home page. */
+export interface HomeHero {
+  headline: string;
+  actionLabel: string;
 }
 
 /**
@@ -46,6 +61,7 @@ export interface Proof {
 
 export interface HalimedeData {
   company: CompanyInfo;
+  home: HomeHero;
   auralvessa: AppFeature;
   services: Service[];
   process: ProcessStep[];

@@ -1,0 +1,291 @@
+.page {
+  background: var(--space-deep);
+  color: var(--starlight);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem clamp(1.25rem, 5vw, 5rem);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+}
+
+.brandMark {
+  height: 2rem;
+  width: auto;
+}
+
+.navLinks {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+  font-size: 0.9375rem;
+}
+
+.navLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--starlight-muted);
+  transition: color 0.2s;
+}
+
+.navLinks a:hover {
+  color: var(--starlight);
+}
+
+/* ---------- Opening screen ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+  background: radial-gradient(
+    110% 90% at 74% 48%,
+    #0d2c5c 0%,
+    var(--space) 38%,
+    var(--space-deep) 100%
+  );
+}
+
+.sky,
+.stars,
+.heroFade {
+  position: absolute;
+  inset: 0;
+}
+
+.stars {
+  background: url("/home/stars.svg") center / 1400px 1000px;
+}
+
+.heroFade {
+  background: linear-gradient(transparent 68%, var(--space-deep) 100%);
+}
+
+.scene {
+  --d: min(60vw, 96svh);
+  position: absolute;
+  width: var(--d);
+  height: var(--d);
+  left: 49%;
+  top: calc(50% - var(--d) * 0.46);
+}
+
+.planet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.orbit {
+  position: absolute;
+  width: 136%;
+  height: 136%;
+  left: -18%;
+  top: -18%;
+  transform: rotate(-17deg);
+}
+
+.back {
+  clip-path: inset(-50% -50% 50% -50%);
+}
+
+.front {
+  clip-path: inset(50% -50% -50% -50%);
+}
+
+.orbitLine,
+.orbitPlane,
+.orbitSpin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.orbitLine ellipse {
+  fill: none;
+  stroke: var(--starlight-muted);
+  stroke-opacity: 0.38;
+  vector-effect: non-scaling-stroke;
+}
+
+.orbitPlane {
+  transform: scaleY(0.26);
+}
+
+.orbitSpin {
+  transform: rotate(126deg);
+}
+
+.moonArm {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.moonUpright {
+  transform: rotate(-126deg);
+}
+
+/* Undo the flattened plane and the tilt, so the moon stays round and upright. */
+.moonUnsquash {
+  transform: scaleY(3.846) rotate(17deg);
+}
+
+.moon {
+  position: absolute;
+  width: calc(var(--d) * 0.15);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 2;
+  padding: 7rem clamp(1.25rem, 5vw, 5rem) 5rem;
+  max-width: 54rem;
+}
+
+.wordmark {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+}
+
+.headline {
+  margin-top: 1rem;
+  max-width: 9.5em;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2.9rem, 6.4vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.starButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  padding: 0 1.9rem;
+  border-radius: 999px;
+  background: var(--star);
+  color: var(--space-deep);
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.starButton:hover {
+  background: var(--star-hover);
+}
+
+.page :focus-visible {
+  outline-color: var(--starlight);
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
+  .hero {
+    align-items: flex-start;
+  }
+
+  .heroCopy {
+    padding-top: 6.5rem;
+  }
+
+  .headline {
+    font-size: clamp(2.9rem, 14vw, 6rem);
+    max-width: 6.5em;
+  }
+
+  .heroFade {
+    background: linear-gradient(transparent 88%, var(--space-deep) 100%);
+  }
+
+  .scene {
+    --d: min(118vw, 60svh);
+    left: 16vw;
+    top: auto;
+    bottom: calc(var(--d) * -0.06);
+  }
+
+  .orbit {
+    width: 116%;
+    height: 116%;
+    left: -8%;
+    top: -8%;
+  }
+}
+
+/* ---------- Motion: slow, and only when it is welcome ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .orbitSpin {
+    animation: orbit 110s linear infinite;
+  }
+
+  .moonUpright {
+    animation: orbitUpright 110s linear infinite;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .scene {
+      animation: sink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    .stars {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes orbit {
+  from {
+    transform: rotate(126deg);
+  }
+  to {
+    transform: rotate(486deg);
+  }
+}
+
+@keyframes orbitUpright {
+  from {
+    transform: rotate(-126deg);
+  }
+  to {
+    transform: rotate(-486deg);
+  }
+}
+
+@keyframes sink {
+  to {
+    transform: translateY(16vh);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(8vh);
+  }
+}
