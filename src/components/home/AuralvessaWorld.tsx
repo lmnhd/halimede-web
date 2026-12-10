@@ -65,7 +65,7 @@ export default function AuralvessaWorld({ app }: { app: AppFeature }) {
           </div>
           <PhoneFrame
             src="/auralvessa/screen-deck.webp"
-            height={1564}
+            height={1955}
             alt="Auralvessa on an iPhone, with a Scape ready to play and a Surprise me button."
           />
         </div>
@@ -87,7 +87,7 @@ export default function AuralvessaWorld({ app }: { app: AppFeature }) {
         <div className={styles.stage}>
           <PhoneFrame
             src="/auralvessa/screen-mix.webp"
-            height={1457}
+            height={1822}
             inset
             alt="The mix screen in Auralvessa, with a level control for each layer of a Scape."
           />
@@ -109,18 +109,10 @@ export default function AuralvessaWorld({ app }: { app: AppFeature }) {
           <p>{compose.description}</p>
         </div>
         <div className={styles.stage}>
-          <div className={styles.ring}>
-            <Image
-              src="/auralvessa/sequencer-ring.webp"
-              alt="The Compose ring, with six harmonies placed around a circle."
-              width={1000}
-              height={1000}
-              sizes="(max-width: 768px) 110vw, 720px"
-            />
-          </div>
+          <div className={styles.glow} aria-hidden="true" />
           <PhoneFrame
             src="/auralvessa/screen-compose.webp"
-            height={1564}
+            height={1955}
             alt="The Compose screen in Auralvessa, where harmonies are arranged around a ring."
           />
         </div>

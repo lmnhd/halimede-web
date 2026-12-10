@@ -33,7 +33,7 @@ export default function Section({
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             {eyebrow}
           </p>
-          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h2 className="font-display text-4xl leading-tight text-foreground sm:text-5xl">
             {title}
           </h2>
           {intro && (

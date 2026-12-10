@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude when working with this project.
 
-**Project**: the `halimede.tech` site. One Next.js project, two static routes - `/` is the Halimede AI company home, `/orange` is Nathaniel Orange's developer portfolio. Both share one layout, one token system, and one component library.
+**Project**: the `halimede.tech` site. One Next.js project, three static routes - `/` is the Halimede company home, led by its app Auralvessa; `/systems` is the earlier "Systems & automation" work; `/orange` is Nathaniel Orange's developer portfolio. All share one layout, one token system, and one component library.
 
 ## Essential Files
 
@@ -45,8 +45,9 @@ This file provides guidance to Claude when working with this project.
 - **NO AI/LLM libraries** - This is a static marketing/portfolio site
 - **NO database** - Content lives in `app/portfolio-data.json` and `app/halimede-data.json`
 - **NO backend logic** - Keep it static
-- **NO animation** - no animated backgrounds, glow, or gradient treatments (see `PDR.md` §4)
-- **Both routes are Server Components** - do not add `'use client'` to either `page.tsx`
+- **Motion is slow, calm and CSS-only** - always behind `prefers-reduced-motion: no-preference`; no sound plays by itself (see `PDR.md` §4)
+- **Wording** - the company is "Halimede", never "Halimede AI"; our own name carries "LLC" only in the footer legal line; never publish a street address. Auralvessa rules are in `PDR.md` §5
+- **All routes are Server Components** - do not add `'use client'` to any `page.tsx`
 
 ## For Questions
 

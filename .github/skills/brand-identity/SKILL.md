@@ -1,12 +1,14 @@
 ---
 name: brand-identity
-description: Single source of truth for the halimede.tech site (Halimede AI company home and Nathaniel Orange's developer portfolio) - brand guidelines, design tokens, technology choices, and voice/tone. Use whenever generating UI components, styling, writing copy, or creating user-facing assets.
+description: Single source of truth for the halimede.tech site (Halimede company home and Nathaniel Orange's developer portfolio) - brand guidelines, design tokens, technology choices, and voice/tone. Use whenever generating UI components, styling, writing copy, or creating user-facing assets.
 ---
 
 # Brand Identity & Guidelines - Halimede Web
 
+> **Superseded in part (2026-12-10):** the site was redesigned as the home of an app company. Where this file disagrees with `PDR.md` §§1-5 on routes, look, colours or motion, follow `PDR.md`.
+
 **Site:** `halimede.tech` - one project, two routes
-**Company:** Halimede AI (`/`) - voice agents and operational systems for small business
+**Company:** Halimede (`/`) - voice agents and operational systems for small business
 **Portfolio:** Nathaniel Orange (`/orange`) - AI Integration Developer building voice agents, operational tools, and vertical business systems
 
 Both routes share one **restrained editorial/product-studio** design. `/` must read as credible to a small-business buyer; `/orange` to a hiring manager. Authority comes from hierarchy, typography, and verifiable evidence - never from ornament.
@@ -58,7 +60,7 @@ Read the specific resource for the task. Do not guess brand elements.
 
 ## Page Section Order (Implemented)
 
-**`/` - Halimede AI home**
+**`/` - Halimede home**
 1. Hero (`#top`) · 2. Services (`#services`) · 3. Selected work (`#work`) · 4. How it works (`#process`) · 5. Contact (`#contact`)
 
 **`/orange` - developer portfolio**

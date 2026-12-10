@@ -10,7 +10,7 @@ interface PhoneFrameProps {
   inset?: boolean;
 }
 
-/** An app screenshot (720px wide) in a phone body drawn with CSS. */
+/** An app screenshot (900px wide) in a phone body drawn with CSS. */
 export default function PhoneFrame({
   src,
   alt,
@@ -23,9 +23,9 @@ export default function PhoneFrame({
         <Image
           src={src}
           alt={alt}
-          width={720}
+          width={900}
           height={height}
-          sizes="(max-width: 768px) 270px, 330px"
+          sizes="(max-width: 767px) 88vw, 420px"
         />
       </div>
     </div>

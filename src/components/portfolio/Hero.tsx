@@ -13,15 +13,15 @@ interface HeroProps {
  */
 export default function Hero({ personalInfo }: HeroProps) {
   return (
-    <header className="border-b border-border bg-background">
+    <header className="bg-space">
       <div className="mx-auto w-full max-w-5xl px-5 pb-14 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:px-10">
         <div className="grid gap-10 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-12">
           <div className="max-w-2xl">
-            <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            <h1 className="font-display text-5xl leading-none text-foreground sm:text-7xl">
               {personalInfo.name}
             </h1>
 
-            <p className="mt-3 text-lg font-medium leading-snug text-foreground sm:text-xl">
+            <p className="mt-6 text-lg font-medium leading-snug text-foreground sm:text-xl">
               {personalInfo.positioning}
             </p>
 
@@ -92,7 +92,7 @@ export default function Hero({ personalInfo }: HeroProps) {
               height={256}
               priority
               sizes="(max-width: 640px) 112px, 128px"
-              className="h-28 w-28 rounded-sm border border-border object-cover sm:h-32 sm:w-32"
+              className="h-28 w-28 rounded-sm object-cover sm:h-32 sm:w-32"
             />
           </div>
         </div>

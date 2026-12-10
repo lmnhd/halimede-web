@@ -22,6 +22,8 @@ export interface AppFeature {
   availability: string;
   actionLabel: string;
   url: string;
+  privacyUrl: string;
+  termsUrl: string;
   moments: AppMoments;
 }
 
@@ -33,10 +35,21 @@ export interface AppMoments {
   compose: { title: string; description: string };
 }
 
-/** Opening screen of the home page. */
-export interface HomeHero {
+/** Home page copy outside the Auralvessa section. */
+export interface HomeContent {
   headline: string;
   actionLabel: string;
+  about: { title: string; paragraphs: string[] };
+  contact: { title: string };
+}
+
+/** The "Systems & automation" page and the links that lead to it. */
+export interface SystemsContent {
+  title: string;
+  path: string;
+  cardText: string;
+  description: string;
+  contact: { title: string; intro: string };
 }
 
 /**
@@ -61,7 +74,8 @@ export interface Proof {
 
 export interface HalimedeData {
   company: CompanyInfo;
-  home: HomeHero;
+  home: HomeContent;
+  systems: SystemsContent;
   auralvessa: AppFeature;
   services: Service[];
   process: ProcessStep[];

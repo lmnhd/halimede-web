@@ -1,23 +1,22 @@
 # Project Design Record (PDR) - Halimede Web
 
-**Updated**: 2026-09-04
-**Status**: Two-route site implemented (Halimede home + developer portfolio)
+**Updated**: 2026-12-10
+**Status**: Redesigned as the home of an app company (Halimede home, systems page, developer portfolio)
 
 ## 1. Goal
 
-One deployment serving two audiences on separate routes, because they need different arguments:
+Halimede moved from an automation and AI services company to an app company in December 2026. The site is the home of a studio that makes beautiful apps, led by Auralvessa.
 
 | Route | Purpose | Audience |
 |-------|---------|----------|
-| `/` | Halimede AI company home | Small-business buyers |
+| `/` | Halimede company home, led by Auralvessa | App users, app-store reviewers |
+| `/systems` | "Systems & automation": all earlier services, projects and case studies | Small-business buyers |
 | `/orange` | Nathaniel Orange developer portfolio | Hiring managers |
-
-Both earn attention through hierarchy, typography, and evidence - not motion or ornament.
 
 ### Why one project, not two
 
 - One deployment, one dependency surface to patch, one design-token system that cannot drift.
-- The three AI/operations systems and two data-operations work samples are read from `app/portfolio-data.json` by **both** pages, so the company site and the portfolio can never contradict each other about the work.
+- The three AI/operations systems and two data-operations work samples are read from `app/portfolio-data.json` by `/systems` and `/orange`, so the company site and the portfolio can never contradict each other about the work.
 - A cross-domain hop from the company site to a portfolio on a different host would undercut the credibility the design is built for.
 
 Shared components live in `src/components/site/`; the company page has its own content model rather than inheriting the resume structure, because selling a service and presenting a career are different jobs.
@@ -30,15 +29,15 @@ The first screen answers: what he builds, what problems it solves, what recent w
 
 ## 3. Page Structure
 
-### `/` - Halimede AI home
+### `/` - Halimede home
 
-| # | Section | ID | Purpose |
-|---|---------|-----|---------|
-| 1 | Hero | `#top` | Positioning, value proposition, two actions |
-| 2 | Services | `#services` | Five offerings, buyer-facing promise plus technical detail |
-| 3 | Selected work | `#work` | Five systems across AI/operations and web data, summarised; links to `/orange` for depth |
-| 4 | How it works | `#process` | Three-step engagement model |
-| 5 | Contact | `#contact` | Email and phone |
+Opening screen (`#top`) → Auralvessa (`#auralvessa`) → About (`#about`) → Systems & automation card → Contact (`#contact`)
+
+### `/systems` - Systems & automation
+
+Hero → Services (`#services`) → Selected work with full case studies (`#work`) → How it works (`#process`) → Contact (`#contact`)
+
+Old home links (`/#services`, `/#work`, `/#process`) are sent here by `OldLinkRedirect`.
 
 ### `/orange` - developer portfolio
 
@@ -59,20 +58,22 @@ Leisure Life Interactive leads because it is the only verified **production** sy
 
 ## 4. Visual Principles
 
-- Light neutral foundation, near-black type, **one** restrained accent (`--primary: #1a4fd6`).
-- Modest radii (`--radius: 0.25rem`). No pill-shaped surfaces, no oversized corners.
-- Editorial grid: strong left alignment, short line lengths, generous whitespace, metadata rails.
-- Alternating `--surface` tint separates sections instead of heavy borders or gradients.
-- One accent treatment only. Gradients are not applied to badges, buttons, borders, or headings.
+- **Halimede's world**: deep navy (`--space: #071b39`) and orange (`--star: #ff6001`), both taken from the logo file. Neptune, its moon Halimede, soft starlight. Libre Caslon Display headings, Hanken Grotesk text.
+- **Auralvessa's world**: near-black teal, aqua and lavender (`--aural-*`), Georgia headings, drifting sound waves. Used only inside the Auralvessa section.
+- Orange is the accent: main actions and links, nothing decorative except the logo's star.
+- All colours are tokens in `app/globals.css`.
+- Avoid the generic AI-startup look: no stock photos, purple-gradient cards, or rows of identical icon boxes.
 
 ### Motion rules (binding)
 
-- **No animated background.** `WavyBackground` and the canvas hero were removed and must not return.
-- No pulsing indicators, glow effects, or decorative moving gradients.
-- Only functional transitions: focus, hover color, and small elevation changes.
-- `prefers-reduced-motion` is honored globally in `app/globals.css`.
+- Slow and calm, CSS only, no animation libraries: an orbiting moon, drifting waves, gentle scroll parallax.
+- Every animation sits inside `prefers-reduced-motion: no-preference`.
+- No sound plays by itself.
 
 ## 5. Content Rules
+
+- The company is "Halimede". Our own name carries "LLC" only in the footer legal line. Past employers keep theirs. Never publish a street address.
+- Auralvessa copy on this site: never "music" or "musical" (say sound, Scape, tone or harmony); no health or medical claims; no store badges or download links until launch is confirmed; no invented reviews, numbers, awards, prices or dates. The one deliberate exception to the "music" rule is auralvessa.app itself, which says it is *not* music.
 
 - Company copy lives in `app/halimede-data.json`; portfolio copy and external profile links live in `app/portfolio-data.json`. Never hardcode content in components.
 - Every material claim must be traceable to source-repository evidence.
@@ -91,16 +92,17 @@ Leisure Life Interactive leads because it is the only verified **production** sy
 
 ## 7. Architecture
 
-- `app/page.tsx` - Halimede home; `app/orange/page.tsx` - portfolio. Both composition only.
+- `app/page.tsx` - home; `app/systems/page.tsx` - systems; `app/orange/page.tsx` - portfolio. All composition only.
+- `src/components/home/*` - the home page, styled with CSS modules
 - `app/halimede-data.json` + `app/halimede-types.ts` - company content model
-- `app/portfolio-data.json` + `app/types.ts` (aliased `@portfolio/types`) - portfolio content model, **also** the source of the home page work list
-- `src/components/site/*` - shared across routes (SiteNav)
+- `app/portfolio-data.json` + `app/types.ts` (aliased `@portfolio/types`) - portfolio content model, **also** the source of the `/systems` case studies
+- `src/components/site/*` - shared across routes (SiteNav, SiteFooter, LegalLine, HalimedeMark)
 - `src/components/portfolio/*` - Section, cards, lists; reused by both routes
 - All files well under the 500-line limit
 
 ### Metadata
 
-`app/layout.tsx` holds the Halimede default title and a `%s | Halimede AI` template. `/orange` overrides with `title.absolute` so the portfolio stands on its own name.
+`app/layout.tsx` holds the Halimede default title and a `%s | Halimede` template. `/orange` overrides with `title.absolute` so the portfolio stands on its own name.
 
 ## 8. Resume Download
 

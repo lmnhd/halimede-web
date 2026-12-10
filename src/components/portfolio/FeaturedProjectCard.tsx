@@ -52,7 +52,7 @@ export default function FeaturedProjectCard({
         </span>
       </div>
 
-      <h3 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+      <h3 className="font-display text-3xl leading-tight text-foreground">
         {project.title}
       </h3>
       <p className="mt-1.5 text-sm text-[var(--muted-foreground)]">

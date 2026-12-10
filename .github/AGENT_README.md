@@ -1,8 +1,10 @@
 # Agent README - Halimede Web
 
+> **Superseded in part (2026-12-10):** the site was redesigned as the home of an app company. Where this file disagrees with `PDR.md` §§1-5 on routes, look, colours or motion, follow `PDR.md`.
+
 > **For AI Agents**: Guidance for maintaining the `halimede.tech` site.
 
-**Updated**: 2026-08-21. One Next.js project, two routes: `/` is the Halimede AI company home, `/orange` is Nathaniel's developer portfolio. Guidance in this file supersedes any older instructions about a single-page portfolio, moving the Projects section, gradient prominence, or hero animation.
+**Updated**: 2026-08-21. One Next.js project, two routes: `/` is the Halimede company home, `/orange` is Nathaniel's developer portfolio. Guidance in this file supersedes any older instructions about a single-page portfolio, moving the Projects section, gradient prominence, or hero animation.
 
 ---
 
@@ -44,13 +46,13 @@ Data flows one way: JSON → typed interface → page → presentation component
 
 **Important:** `app/page.tsx` also imports `portfolio-data.json` for its Selected Work list. That is deliberate - the two pages must never disagree about the projects. Edit the project once, both routes update.
 
-**Metadata:** `layout.tsx` sets the Halimede default and a `%s | Halimede AI` template. `/orange` overrides with `title.absolute`. If you add a route, decide which it needs.
+**Metadata:** `layout.tsx` sets the Halimede default and a `%s | Halimede` template. `/orange` overrides with `title.absolute`. If you add a route, decide which it needs.
 
 ---
 
 ## 📄 Page Layout
 
-### `/` - Halimede AI home
+### `/` - Halimede home
 
 | # | Section | ID |
 |---|---------|-----|

@@ -3,7 +3,7 @@
     "name": "Halimede",
     "legalLine": "© 2026 HALIMEDE LLC · Jacksonville, Florida",
     "url": "https://halimede.tech",
-    "description": "Halimede is a small, independent studio in Jacksonville, Florida. Meet our new app, Auralvessa: your own world of sound, coming soon to iPhone and Android.",
+    "description": "Halimede is a small, independent studio in Jacksonville, Florida, that designs and builds its own apps. Meet Auralvessa: your own world of sound, coming soon to iPhone and Android.",
     "tagline": "Voice agents, data operations, and business systems",
     "positioning": "We build AI and data systems that turn missed conversations and messy records into work your team can act on.",
     "valueProposition": "Halimede builds realtime voice agents, operational dashboards, and web-data workflows. Whether the input is a customer call or a difficult set of public records, the goal is the same: capture what matters, make the reasoning visible, and give a person a clear next action.",
@@ -48,7 +48,9 @@
         "title": "Compose",
         "description": "Open it up and build your own."
       }
-    }
+    },
+    "privacyUrl": "https://www.auralvessa.app/privacy",
+    "termsUrl": "https://www.auralvessa.app/terms"
   },
   "services": [
     {
@@ -93,10 +95,29 @@
   ],
   "proof": {
     "intro": "Five systems built end to end across voice AI, business operations, and web data. Each is documented with what is deployed and what remains a demonstration stated plainly.",
-    "note": "Full technical case studies, including verified implementation details for each system, are on the developer portfolio."
+    "note": "Career history and earlier experiments are on the developer portfolio."
   },
   "home": {
     "headline": "We make apps worth getting lost in.",
-    "actionLabel": "Meet Auralvessa"
+    "actionLabel": "Meet Auralvessa",
+    "about": {
+      "title": "About Halimede",
+      "paragraphs": [
+        "Halimede is a small, independent studio in Jacksonville, Florida. We design and build our own apps, start to finish. We’re named for a small, far-out moon of Neptune."
+      ]
+    },
+    "contact": {
+      "title": "Say hello"
+    }
+  },
+  "systems": {
+    "title": "Systems & automation",
+    "path": "/systems",
+    "cardText": "Our earlier work: voice agents, dashboards and data systems for businesses.",
+    "description": "Realtime voice agents, operational dashboards, and web-data workflows built by Halimede, with case studies.",
+    "contact": {
+      "title": "Tell us what is slipping through",
+      "intro": "If you are losing calls, comparing records by hand, or tracking work on paper, that is the conversation to have."
+    }
   }
 }

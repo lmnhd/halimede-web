@@ -1,10 +1,12 @@
 # Halimede Web
 
+> **Superseded in part (2026-12-10):** the site was redesigned as the home of an app company. Where this file disagrees with `PDR.md` §§1-5 on routes, look, colours or motion, follow `PDR.md`.
+
 The `halimede.tech` site. One Next.js project, one Vercel deployment, two routes:
 
 | Route | Purpose | Audience |
 |-------|---------|----------|
-| `/` | **Halimede AI** company home - services, proof, process, contact | Small-business buyers |
+| `/` | **Halimede** company home - services, proof, process, contact | Small-business buyers |
 | `/orange` | **Nathaniel Orange** developer portfolio - case studies, capabilities, experience | Hiring managers |
 
 Both routes share one layout, one design-token system, and one component library. The three AI/operations case studies and two Upwork data-operations work samples are read from `app/portfolio-data.json` by **both** pages, so the company site and the portfolio can never disagree about the work.
@@ -17,7 +19,7 @@ The visual direction is deliberately restrained - no animated backgrounds, gradi
 app/
   layout.tsx            # Shared layout, Inter, default metadata
   globals.css           # Design tokens, focus, reduced-motion, print
-  page.tsx              # Halimede AI home
+  page.tsx              # Halimede home
   halimede-data.json    # Company content
   halimede-types.ts     # Company types
   orange/

@@ -1,5 +1,7 @@
 # GitHub Copilot Instructions - Halimede Web
 
+> **Superseded in part (2026-12-10):** the site was redesigned as the home of an app company. Where this file disagrees with `PDR.md` §§1-5 on routes, look, colours or motion, follow `PDR.md`.
+
 ## Inherited Workspace Standards
 
 The following rules are inherited from the Master Workspace and MUST be followed:
@@ -45,7 +47,7 @@ The following rules are inherited from the Master Workspace and MUST be followed
 ## Project-Specific Rules
 
 **Framework**: Next.js 15 (App Router)
-**Purpose**: The `halimede.tech` site - Halimede AI company home at `/`, Nathaniel Orange's developer portfolio at `/orange`
+**Purpose**: The `halimede.tech` site - Halimede company home at `/`, Nathaniel Orange's developer portfolio at `/orange`
 
 ### Project Context
 One static Next.js project, one Vercel deployment, two routes. Both are Server Components and share
@@ -61,12 +63,12 @@ from `app/portfolio-data.json` by **both** routes so they can never disagree.
 - **Framework**: Next.js 15 (App Router)
 - **Styling**: Tailwind CSS with CSS-variable tokens
 - **Icons**: React Icons (FaXxx components)
-- **Animation**: None. `framer-motion` and `simplex-noise` were removed with the animated hero - do not reinstall.
+- **Animation**: CSS only. `framer-motion` and `simplex-noise` were removed with the animated hero - do not reinstall.
 - **UI Components**: Custom components in `src/components/`
 
 ### 📂 File Structure
 - `app/`: Routes and content
-  - `page.tsx` - Halimede AI home; `halimede-data.json` + `halimede-types.ts`
+  - `page.tsx` - Halimede home; `halimede-data.json` + `halimede-types.ts`
   - `orange/page.tsx` - Developer portfolio; `portfolio-data.json` + `types.ts`
 - `src/components/`: Reusable UI components
   - `site/` - Shared across routes (SiteNav)
@@ -112,7 +114,7 @@ This project demonstrates:
 - **NEVER hardcode colors** - use CSS variables (`bg-primary`, `text-[var(--muted-foreground)]`)
 - Reference `brand-identity/resources/design-tokens.json` for all styling decisions
 - Follow component patterns in `brand-identity/resources/tech-stack.md`
-- **No animated backgrounds, glow, pulsing, glassmorphism, shadows, or gradient treatments.** See `PDR.md` §4.
+- **Motion is slow, calm and CSS-only**, and respects reduced motion. See `PDR.md` §4.
 
 ### Section Order (implemented)
 

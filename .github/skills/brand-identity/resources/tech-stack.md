@@ -6,7 +6,7 @@
 
 One static Next.js project, one Vercel deployment, two routes:
 
-- **`/`** - Halimede AI company home, written for small-business buyers
+- **`/`** - Halimede company home, led by Auralvessa
 - **`/orange`** - Nathaniel Orange's developer portfolio, written for hiring managers
 
 ---

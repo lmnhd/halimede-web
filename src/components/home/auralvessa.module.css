@@ -8,6 +8,7 @@
     var(--space-deep) 0,
     var(--aural-background) 45vh
   );
+  padding-bottom: 4rem;
   color: var(--aural-foreground);
 }
 
@@ -164,9 +165,10 @@
 /* ---------- Phone ---------- */
 .phone {
   position: relative;
-  width: clamp(15.5rem, 24vw, 20.5rem);
-  padding: 0.55rem;
-  border-radius: 3.1rem;
+  /* As large as fits on one screen, so the app itself can be read. */
+  width: clamp(17rem, 32vw, max(17rem, 43svh));
+  padding: 0.6rem;
+  border-radius: 15.5% / 7.2%;
   background: linear-gradient(150deg, #56676d, #10191d 22%, #0a1216 78%, #3d4c51);
   box-shadow: 0 3rem 6rem -1rem rgb(0 0 0 / 0.75);
 }
@@ -174,10 +176,10 @@
 .phone::after {
   content: "";
   position: absolute;
-  top: 1.2rem;
+  top: 2.5%;
   left: 50%;
   width: 27%;
-  height: 1.4rem;
+  aspect-ratio: 3.6;
   border-radius: 1rem;
   background: #000;
   transform: translateX(-50%);
@@ -185,7 +187,7 @@
 
 .phoneScreen {
   overflow: hidden;
-  border-radius: 2.6rem;
+  border-radius: 13.4% / 6.2%;
   background: var(--aural-background);
 }
 
@@ -196,7 +198,7 @@
 }
 
 .inset {
-  padding-top: 2.5rem;
+  padding-top: 12%;
 }
 
 /* ---------- Four directions ---------- */
@@ -325,26 +327,19 @@
 }
 
 /* ---------- Compose ---------- */
-.compose .stage {
-  justify-content: flex-end;
-}
-
-.ring {
+.glow {
   position: absolute;
-  width: 33rem;
+  width: min(135%, 60rem);
   aspect-ratio: 1;
-  right: clamp(11rem, 16vw, 15rem);
+  left: 50%;
   top: 50%;
-  transform: translateY(-50%);
-  mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 98%);
-  mask-image: radial-gradient(closest-side, #000 86%, transparent 98%);
-}
-
-@media (max-width: 1100px) {
-  .ring {
-    display: none;
-  }
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgb(121 244 236 / 0.16),
+    rgb(121 244 236 / 0.05) 55%,
+    transparent
+  );
 }
 
 @media (max-width: 767px), (max-width: 1100px) and (orientation: portrait) {
@@ -377,8 +372,8 @@
     gap: 3rem;
   }
 
-  .compose .stage {
-    justify-content: center;
+  .phone {
+    width: min(100%, 23rem);
   }
 
   .layers .stage {

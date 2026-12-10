@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import type { HomeHero as HomeHeroContent } from "../../../app/halimede-types";
+import type { HomeContent } from "../../../app/halimede-types";
 import styles from "./home.module.css";
 
 /**
@@ -30,7 +30,10 @@ function Orbit({ side }: { side: "back" | "front" }) {
 }
 
 /** Opening screen: Neptune, its moon Halimede, and one thing to do. */
-export default function HomeHero({ headline, actionLabel }: HomeHeroContent) {
+export default function HomeHero({
+  headline,
+  actionLabel,
+}: Pick<HomeContent, "headline" | "actionLabel">) {
   return (
     <header className={styles.hero}>
       <div className={styles.sky} aria-hidden="true">

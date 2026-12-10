@@ -3,36 +3,6 @@
 @tailwind utilities;
 
 :root {
-  /* Neutral foundation - warm-tinted grays, near-black type */
-  --background: #ffffff;
-  --foreground: #14161a;
-
-  --surface: #fafaf9;
-  --surface-strong: #f4f4f2;
-
-  /* Single controlled accent. Used sparingly: links, focus, one CTA. */
-  --primary: #1a4fd6;
-  --primary-hover: #143fae;
-  --primary-foreground: #ffffff;
-  --primary-subtle: #eef2fd;
-
-  --secondary: #f4f4f2;
-  --secondary-foreground: #14161a;
-
-  --muted: #f4f4f2;
-  --muted-foreground: #5f6570;
-
-  --accent: #1a4fd6;
-  --accent-foreground: #ffffff;
-
-  --destructive: #b42318;
-  --destructive-foreground: #ffffff;
-
-  --border: #e3e3e0;
-  --border-strong: #cfcfcb;
-  --input: #e3e3e0;
-  --ring: #1a4fd6;
-
   /* Halimede, taken from the logo file. */
   --space: #071b39;
   --space-deep: #030d1f;
@@ -50,7 +20,35 @@
   --aural-gold: #f2c36b;
   --aural-lavender: #bd9aef;
 
-  /* Modest radii. No pill shapes on surfaces. */
+  /* Page roles. Every page is starlight on navy, with the logo's orange. */
+  --background: var(--space);
+  --foreground: var(--starlight);
+
+  --surface: #0b2449;
+  --surface-strong: #12305d;
+
+  --primary: var(--star);
+  --primary-hover: var(--star-hover);
+  --primary-foreground: var(--space-deep);
+  --primary-subtle: #2a2634;
+
+  --secondary: var(--surface-strong);
+  --secondary-foreground: var(--foreground);
+
+  --muted: var(--surface);
+  --muted-foreground: var(--starlight-muted);
+
+  --accent: var(--star);
+  --accent-foreground: var(--space-deep);
+
+  --destructive: #ff8a80;
+  --destructive-foreground: var(--space-deep);
+
+  --border: #1c3a67;
+  --border-strong: #40618f;
+  --input: #1c3a67;
+  --ring: var(--starlight);
+
   --radius: 0.25rem;
 }
 
@@ -83,6 +81,39 @@
   }
 }
 
+@layer components {
+  /* Night sky for page headers. Stars keep to the empty right side, because
+     behind small text they read as stray punctuation. */
+  .bg-space {
+    position: relative;
+    isolation: isolate;
+    background: radial-gradient(90% 120% at 80% 10%, #0d2c5c, transparent 70%),
+      linear-gradient(var(--space-deep), var(--space));
+  }
+
+  .bg-space::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("/home/stars.svg") center / 1400px 1000px;
+    mask-image: linear-gradient(90deg, transparent 62%, #000 85%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 62%, #000 85%);
+  }
+
+  @media (max-width: 767px) {
+    .bg-space::before {
+      content: none;
+    }
+  }
+}
+
+@media print {
+  .bg-space {
+    background: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -102,6 +133,14 @@
   :root {
     --background: #ffffff;
     --foreground: #000000;
+    --surface: #ffffff;
+    --surface-strong: #ffffff;
+    --muted-foreground: #444444;
+    --primary: #000000;
+    --primary-foreground: #ffffff;
+    --primary-subtle: #ffffff;
+    --border: #cccccc;
+    --border-strong: #999999;
   }
 
   a[href^="http"]::after {

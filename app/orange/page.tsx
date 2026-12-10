@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import SiteNav from "@/components/site/SiteNav";
-import LegalLine from "@/components/site/LegalLine";
+import SiteFooter from "@/components/site/SiteFooter";
 import Hero from "@/components/portfolio/Hero";
 import Section from "@/components/portfolio/Section";
 import FeaturedProjectCard from "@/components/portfolio/FeaturedProjectCard";
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Nathaniel Orange - AI Integration & Data Automation Developer",
     description:
       "Voice agents, web-data workflows, and operational systems.",
-    images: ["/opengraph-image.png"],
+    images: ["/opengraph-image.jpg"],
   },
 };
 
@@ -170,32 +170,26 @@ export default function PortfolioPage() {
         </Section>
       </main>
 
-      <footer className="border-t border-border bg-background">
-        <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <LegalLine />
-
-          <div className="flex items-center gap-5 text-sm">
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] transition-colors hover:text-primary"
-            >
-              <FaLinkedin aria-hidden="true" className="h-4 w-4" />
-              LinkedIn
-            </a>
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[var(--muted-foreground)] transition-colors hover:text-primary"
-            >
-              <FaGithub aria-hidden="true" className="h-4 w-4" />
-              GitHub
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter>
+        <a
+          href={personalInfo.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2"
+        >
+          <FaLinkedin aria-hidden="true" className="h-4 w-4" />
+          LinkedIn
+        </a>
+        <a
+          href={personalInfo.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2"
+        >
+          <FaGithub aria-hidden="true" className="h-4 w-4" />
+          GitHub
+        </a>
+      </SiteFooter>
     </div>
   );
 }

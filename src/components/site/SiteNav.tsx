@@ -1,4 +1,5 @@
 import React from "react";
+import HalimedeMark from "./HalimedeMark";
 
 export interface NavLink {
   href: string;
@@ -9,6 +10,8 @@ interface SiteNavProps {
   /** Wordmark text, linking to the given home path. */
   brand: string;
   brandHref: string;
+  /** Show the Halimede H beside the name. */
+  mark?: boolean;
   links: ReadonlyArray<NavLink>;
   /** Right-hand call to action. */
   action: NavLink;
@@ -22,6 +25,7 @@ interface SiteNavProps {
 export default function SiteNav({
   brand,
   brandHref,
+  mark = false,
   links,
   action,
 }: SiteNavProps) {
@@ -30,8 +34,9 @@ export default function SiteNav({
       <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
         <a
           href={brandHref}
-          className="shrink-0 text-sm font-semibold tracking-tight text-foreground"
+          className="inline-flex min-h-11 shrink-0 items-center gap-3 text-sm font-semibold tracking-tight text-foreground"
         >
+          {mark && <HalimedeMark className="h-6 w-auto" />}
           {brand}
         </a>
 

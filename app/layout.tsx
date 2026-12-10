@@ -1,14 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Hanken_Grotesk, Libre_Caslon_Display } from "next/font/google";
 import halimedeData from "./halimede-data.json";
 import type { HalimedeData } from "./halimede-types";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const displayFont = Libre_Caslon_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-display",
+});
+
+const sansFont = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-sans",
+});
 
 const { company }: HalimedeData = halimedeData as HalimedeData;
 
-const title = `${company.name} - The studio behind Auralvessa`;
+const title = `${company.name} - We make apps worth getting lost in`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://halimede.tech"),
@@ -35,8 +44,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className={`${displayFont.variable} ${sansFont.variable}`}>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

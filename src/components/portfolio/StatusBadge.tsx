@@ -11,9 +11,9 @@ interface StatusBadgeProps {
  * Only Production gets the accent treatment.
  */
 const STATUS_STYLES: Record<ProjectStatus, string> = {
-  Production: "border-[#b9c9f2] bg-[var(--primary-subtle)] text-[var(--primary)]",
+  Production: "border-primary bg-[var(--primary-subtle)] text-primary",
   "Active development":
-    "border-[#b9c9f2] bg-[var(--primary-subtle)] text-[var(--primary)]",
+    "border-primary bg-[var(--primary-subtle)] text-primary",
   "Proof of concept":
     "border-[var(--border-strong)] bg-[var(--surface-strong)] text-[var(--muted-foreground)]",
   Prototype:
